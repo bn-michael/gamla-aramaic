@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>גמלא – לומדים ארמית</title>
-<meta name="claude:search" content="משחק לימוד ארמית בשיעורים קצרים עם מילון ארמי–עברי בצד ומשחק לוח לכמה שחקנים ("מסע הגמל": קוביה, גשרים וחול בדרך מבבל לירושלים), לילדים ולמבוגרים. בוחרים מסלול – ארמית בבלית של התלמוד, ארמית ירושלמית של התלמוד הירושלמי, או סורית בכתב סורי – בוחרים רמה (מתחילים, ממשיכים, מתקדמים) ומתקדמים בשביל של יחידות עם תרגילי בחירה, התאמת זוגות והרכבת משפטים. יש נקודות ניסיון, רצף ימים ולבבות, וגמל מצויר כמדריך, על רקע לבנים כחולות מזוגגות.">
+<meta name="claude:search" content="משחק לימוד ארמית בשיעורים קצרים עם מילון ארמי–עברי בצד ומשחק מסחר בתלת־ממד ("סוחרי בבל"), משחק אסטרטגיה בתלת־ממד על מפה ("מלכי רבנן"), ומשחק לוח לכמה שחקנים ("מסע הגמל": קוביה, גשרים וחול בדרך מבבל לירושלים), לילדים ולמבוגרים. בוחרים מסלול – ארמית בבלית של התלמוד, ארמית ירושלמית של התלמוד הירושלמי, או סורית בכתב סורי – בוחרים רמה (מתחילים, ממשיכים, מתקדמים) ומתקדמים בשביל של יחידות עם תרגילי בחירה, התאמת זוגות והרכבת משפטים. יש נקודות ניסיון, רצף ימים ולבבות, וגמל מצויר כמדריך, על רקע לבנים כחולות מזוגגות.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;800&family=Frank+Ruhl+Libre:wght@500;700;900&display=swap" rel="stylesheet">
 <style>
@@ -270,6 +270,30 @@ body.adult .hin h1{font-family:'Frank Ruhl Libre',serif;font-weight:900;color:#f
 body.adult .bubble{background:none;color:#e9d9b0;box-shadow:none;padding:0;border-radius:0;font-weight:500}body.adult .bubble::after{display:none}
 body.adult .node .ni.num{font-family:'Frank Ruhl Libre',serif;font-weight:900;font-size:30px;color:#fff}
 @media(max-width:600px){body.adult .hin{grid-template-columns:minmax(0,1fr)}body.adult .dafwrap{transform:none;max-height:210px;overflow:hidden;border-radius:6px;-webkit-mask-image:linear-gradient(#000 70%,transparent);mask-image:linear-gradient(#000 70%,transparent)}}
+.m3{position:fixed;inset:0;z-index:66;background:#1a120c;display:none;flex-direction:column;color:#f4ead2}.m3.on{display:flex}
+.m3top{display:flex;align-items:center;gap:4px;padding:6px max(3vw,10px);position:relative;z-index:5}
+.m3top .icon-btn{color:#f4ead2}.m3.setup .m3top .icon-btn{color:var(--ink)}.m3.setup .m3t{color:var(--ink)}
+.m3t{flex:1;font-family:'Frank Ruhl Libre',serif;font-weight:900;font-size:21px}
+.m3stage{position:absolute;inset:0}.m3stage canvas{width:100%;height:100%;display:block;cursor:grab}
+.m3stage::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at center,transparent 55%,rgba(0,0,0,.45))}
+.m3pl{position:relative;z-index:3;display:flex;flex-wrap:wrap;gap:6px;padding:0 max(3vw,10px);pointer-events:none}
+.m3pl .pl{background:rgba(255,248,235,.93);color:#141a2e;border-color:transparent}.m3pl .pl small{color:#5b6480}.m3pl .pl.cur{border-color:#f2b632;box-shadow:0 3px 0 #c48a12}.m3pl .pl.outp{opacity:.5;text-decoration:line-through}.m3pl .rnd{background:rgba(20,14,8,.7);color:#f4ead2}.m3pl .rnd small{color:#e8d9b5}
+.m3bar{position:absolute;left:0;right:0;bottom:0;z-index:3;padding:28px max(4vw,12px) max(12px,env(safe-area-inset-bottom));background:linear-gradient(rgba(26,18,12,0),rgba(26,18,12,.94) 40%)}
+.m3msg{max-width:620px;margin:0 auto 8px;font-weight:700;text-align:center;min-height:24px;text-shadow:0 1px 3px #000}
+.m3btn{max-width:620px;margin:0 auto;display:flex;gap:8px}.m3btn .big{margin:0;flex:1}.m3btn .big.alt{background:#f4ead2;color:#2a1f14;border-color:#f4ead2;box-shadow:0 4px 0 #a8862a}
+.m3setup{position:absolute;inset:0;z-index:4;overflow:auto;background:var(--bg);color:var(--ink);padding-top:58px}
+.pcard3{border:2px solid var(--line);border-radius:16px;overflow:hidden;background:var(--card)}
+.pch{color:#fff;font-family:'Frank Ruhl Libre',serif;font-weight:900;font-size:30px;padding:12px 14px;text-align:center;line-height:1.15}.pch small{display:block;font:500 14px Rubik,sans-serif;opacity:.92}
+.pcard3 table{width:100%;border-collapse:collapse}.pcard3 td{padding:7px 14px;border-bottom:1px solid var(--line)}.pcard3 td:last-child{text-align:left;white-space:nowrap;font-weight:700}.pcard3 p{padding:0 14px 12px;margin:10px 0 0}
+.row2{display:flex;gap:10px;margin-top:12px}.row2 .big{margin:0;flex:1}
+.lcard{text-align:center;border:3px solid #a8862a;border-radius:18px;padding:16px;background:linear-gradient(#fff8e6,#f3e3b6);color:#2a1f14}.lhd{font-family:'Frank Ruhl Libre',serif;font-weight:900;color:#a8862a;font-size:22px}.lmean{color:#6b4f24}.leff{margin-top:10px;font-weight:800;font-size:18px}
+.blist{display:grid;gap:8px}.blist .opt{flex-direction:row;justify-content:space-between}.blist .opt small{color:var(--mute);font-size:14px}
+.tin{width:100%;font:inherit;font-size:20px;padding:12px 14px;border:2px solid var(--line);border-radius:14px;background:var(--bg);color:var(--ink)}
+.rules{padding-inline-start:20px;margin:0 0 8px}.rules li{margin-bottom:6px}
+#m3q>div,#rkq>div{color:var(--ink)}
+.bat{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}.bat>div{border:2px solid var(--line);border-radius:14px;padding:10px;display:flex;flex-direction:column;gap:6px;align-items:flex-start}
+.bat .dot{display:inline-grid;margin-inline-end:6px;vertical-align:middle}.dr{display:flex;gap:6px;min-height:50px;flex-wrap:wrap}.die.sm{width:48px;height:48px;padding:5px;border-width:3px;box-shadow:none}.die.sm i{margin:2px}
+.bat .bh{display:flex;align-items:center;gap:6px;font-weight:800}.bat small{color:var(--mute)}
 .cf{position:fixed;top:-12px;width:10px;height:14px;z-index:70;animation:fall 1.6s linear forwards}
 @keyframes fall{to{transform:translateY(105vh) rotate(540deg)}}
 @media(max-width:400px){.opt{font-size:16px;padding:10px 8px}.qh{font-size:20px}}
@@ -282,6 +306,25 @@ body.adult .node .ni.num{font-family:'Frank Ruhl Libre',serif;font-weight:900;fo
   </div>
   <div class="bwrap" id="bw"></div>
   <div class="qs" id="qs"><div id="qsi"></div></div>
+</div>
+<div class="m3 setup" id="m3">
+  <div class="m3top"><button class="icon-btn" id="m3Quit" aria-label="יציאה מהמשחק"><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5" fill="none" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button><div class="m3t">סוחרי בבל</div>
+    <button class="icon-btn" id="m3Help" aria-label="חוקי המשחק"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9.5"/><path d="M9.5 9a2.6 2.6 0 1 1 3.6 2.4c-.7.3-1.1.9-1.1 1.6v.6" stroke-linecap="round"/><circle cx="12" cy="17" r="1" fill="currentColor" stroke="none"/></svg></button>
+    <button class="icon-btn" id="m3Dict" aria-label="מילון ארמי–עברי"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M4 20.5A2.5 2.5 0 0 0 6.5 23H20v-5"/><path d="M9 8h7M9 11.5h5"/></svg></button></div>
+  <div class="m3stage" id="m3stage"></div>
+  <div class="m3pl" id="m3pl"></div>
+  <div class="m3bar" id="m3bar" style="display:none"><div class="m3msg" id="m3msg" aria-live="polite"></div><div class="m3btn" id="m3btn"></div></div>
+  <div class="m3setup" id="m3setup"><div class="bwrap" id="m3si"></div></div>
+  <div class="qs" id="m3q"><div id="m3qi"></div></div>
+</div>
+<div class="m3 setup" id="rk">
+  <div class="m3top"><button class="icon-btn" id="rkQuit" aria-label="יציאה מהמשחק"><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5" fill="none" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button><div class="m3t">מלכי רבנן</div>
+    <button class="icon-btn" id="rkHelp" aria-label="חוקי המשחק"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9.5"/><path d="M9.5 9a2.6 2.6 0 1 1 3.6 2.4c-.7.3-1.1.9-1.1 1.6v.6" stroke-linecap="round"/><circle cx="12" cy="17" r="1" fill="currentColor" stroke="none"/></svg></button><button class="icon-btn" id="rkDict" aria-label="מילון ארמי–עברי"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M4 20.5A2.5 2.5 0 0 0 6.5 23H20v-5"/><path d="M9 8h7M9 11.5h5"/></svg></button></div>
+  <div class="m3stage" id="rkstage"></div>
+  <div class="m3pl" id="rkpl"></div>
+  <div class="m3bar" id="rkbar" style="display:none"><div class="m3msg" id="rkmsg" aria-live="polite"></div><div class="m3btn" id="rkbtn"></div></div>
+  <div class="m3setup" id="rksetup"><div class="bwrap" id="rksi"></div></div>
+  <div class="qs" id="rkq"><div id="rkqi"></div></div>
 </div>
 <div class="lesson" id="lesson">
   <div class="lt">
@@ -503,7 +546,7 @@ function renderHome(){
   $('#tabs').innerHTML=Object.values(TRACKS).map(t=>`<button class="tab" data-t="${t.key}" aria-pressed="${t.key===S.track}">${esc(t.tab)}<small>${esc(t.tsub)}</small></button>`).join('');
   const us=units(),offs=[0,-70,-100,-70,0,70,100,70];let cur=-1;
   const done=us.filter(u=>(S.prog[u.key]||0)>=1).length,anyDone=T().units.some(u=>(S.prog[u.key]||0)>=1);
-  let h=`<div class="lvls">${[1,2,3].map(g=>`<button class="lvl" data-g="${g}" aria-pressed="${g===lvl()}"><b>רמה ${g}</b><small>${LV[g]}</small><span class="lp">${doneIn(g)}/${countIn(g)} יחידות</span></button>`).join('')}</div><button class="bcta" id="boardBtn"><svg viewBox="0 0 84 70"><rect width="84" height="70" fill="#e8c68b"/><rect x="0" y="0" width="14" height="14" fill="none" stroke="#b4874a55"/><rect x="14" y="0" width="14" height="14" fill="#ffffff44" stroke="#b4874a55"/><rect x="28" y="0" width="14" height="14" fill="none" stroke="#b4874a55"/><rect x="42" y="0" width="14" height="14" fill="#f2b632" stroke="#b4874a55"/><rect x="56" y="0" width="14" height="14" fill="none" stroke="#b4874a55"/><rect x="70" y="0" width="14" height="14" fill="#ffffff44" stroke="#b4874a55"/><rect x="0" y="14" width="14" height="14" fill="#ffffff44" stroke="#b4874a55"/><rect x="14" y="14" width="14" height="14" fill="none" stroke="#b4874a55"/><rect x="28" y="14" width="14" height="14" fill="#ffffff44" stroke="#b4874a55"/><rect x="42" y="14" width="14" height="14" fill="none" stroke="#b4874a55"/><rect x="56" y="14" width="14" height="14" fill="#f2b632" stroke="#b4874a55"/><rect x="70" y="14" width="14" height="14" fill="none" stroke="#b4874a55"/><rect x="0" y="28" width="14" height="14" fill="none" stroke="#b4874a55"/><rect x="14" y="28" width="14" height="14" fill="#ffffff44" stroke="#b4874a55"/><rect x="28" y="28" width="14" height="14" fill="none" stroke="#b4874a55"/><rect x="42" y="28" width="14" height="14" fill="#ffffff44" stroke="#b4874a55"/><rect x="56" y="28" width="14" height="14" fill="none" stroke="#b4874a55"/><rect x="70" y="28" width="14" height="14" fill="#f2b632" stroke="#b4874a55"/><rect x="0" y="42" width="14" height="14" fill="#ffffff44" stroke="#b4874a55"/><rect x="14" y="42" width="14" height="14" fill="none" stroke="#b4874a55"/><rect x="28" y="42" width="14" height="14" fill="#ffffff44" stroke="#b4874a55"/><rect x="42" y="42" width="14" height="14" fill="none" stroke="#b4874a55"/><rect x="56" y="42" width="14" height="14" fill="#ffffff44" stroke="#b4874a55"/><rect x="70" y="42" width="14" height="14" fill="none" stroke="#b4874a55"/><rect x="0" y="56" width="14" height="14" fill="#f2b632" stroke="#b4874a55"/><rect x="14" y="56" width="14" height="14" fill="#ffffff44" stroke="#b4874a55"/><rect x="28" y="56" width="14" height="14" fill="none" stroke="#b4874a55"/><rect x="42" y="56" width="14" height="14" fill="#ffffff44" stroke="#b4874a55"/><rect x="56" y="56" width="14" height="14" fill="none" stroke="#b4874a55"/><rect x="70" y="56" width="14" height="14" fill="#ffffff44" stroke="#b4874a55"/><path d="M63 63 C 55 40, 30 45, 21 21" stroke="#1f4fa3" stroke-width="4" fill="none" stroke-linecap="round"/><circle cx="21" cy="49" r="5" fill="#e63946" stroke="#fff" stroke-width="1.5"/><circle cx="49" cy="35" r="5" fill="#2a9d8f" stroke="#fff" stroke-width="1.5"/></svg><span><b>משחק לוח: מסע הגמל</b><small>1–4 שחקנים על אותו מסך · מגלגלים קוביה, עונים בארמית ומתקדמים מבבל לירושלים</small></span></button><div class="sec"><span>רמה ${lvl()}: ${done} מתוך ${us.length} יחידות</span><button id="prac" ${anyDone?'':'disabled'}>חזרה כללית</button></div>`;
+  let h=`<div class="lvls">${[1,2,3].map(g=>`<button class="lvl" data-g="${g}" aria-pressed="${g===lvl()}"><b>רמה ${g}</b><small>${LV[g]}</small><span class="lp">${doneIn(g)}/${countIn(g)} יחידות</span></button>`).join('')}</div><button class="bcta" id="boardBtn"><svg viewBox="0 0 84 70"><rect width="84" height="70" fill="#e8c68b"/><rect x="0" y="0" width="14" height="14" fill="none" stroke="#b4874a55"/><rect x="14" y="0" width="14" height="14" fill="#ffffff44" stroke="#b4874a55"/><rect x="28" y="0" width="14" height="14" fill="none" stroke="#b4874a55"/><rect x="42" y="0" width="14" height="14" fill="#f2b632" stroke="#b4874a55"/><rect x="56" y="0" width="14" height="14" fill="none" stroke="#b4874a55"/><rect x="70" y="0" width="14" height="14" fill="#ffffff44" stroke="#b4874a55"/><rect x="0" y="14" width="14" height="14" fill="#ffffff44" stroke="#b4874a55"/><rect x="14" y="14" width="14" height="14" fill="none" stroke="#b4874a55"/><rect x="28" y="14" width="14" height="14" fill="#ffffff44" stroke="#b4874a55"/><rect x="42" y="14" width="14" height="14" fill="none" stroke="#b4874a55"/><rect x="56" y="14" width="14" height="14" fill="#f2b632" stroke="#b4874a55"/><rect x="70" y="14" width="14" height="14" fill="none" stroke="#b4874a55"/><rect x="0" y="28" width="14" height="14" fill="none" stroke="#b4874a55"/><rect x="14" y="28" width="14" height="14" fill="#ffffff44" stroke="#b4874a55"/><rect x="28" y="28" width="14" height="14" fill="none" stroke="#b4874a55"/><rect x="42" y="28" width="14" height="14" fill="#ffffff44" stroke="#b4874a55"/><rect x="56" y="28" width="14" height="14" fill="none" stroke="#b4874a55"/><rect x="70" y="28" width="14" height="14" fill="#f2b632" stroke="#b4874a55"/><rect x="0" y="42" width="14" height="14" fill="#ffffff44" stroke="#b4874a55"/><rect x="14" y="42" width="14" height="14" fill="none" stroke="#b4874a55"/><rect x="28" y="42" width="14" height="14" fill="#ffffff44" stroke="#b4874a55"/><rect x="42" y="42" width="14" height="14" fill="none" stroke="#b4874a55"/><rect x="56" y="42" width="14" height="14" fill="#ffffff44" stroke="#b4874a55"/><rect x="70" y="42" width="14" height="14" fill="none" stroke="#b4874a55"/><rect x="0" y="56" width="14" height="14" fill="#f2b632" stroke="#b4874a55"/><rect x="14" y="56" width="14" height="14" fill="#ffffff44" stroke="#b4874a55"/><rect x="28" y="56" width="14" height="14" fill="none" stroke="#b4874a55"/><rect x="42" y="56" width="14" height="14" fill="#ffffff44" stroke="#b4874a55"/><rect x="56" y="56" width="14" height="14" fill="none" stroke="#b4874a55"/><rect x="70" y="56" width="14" height="14" fill="#ffffff44" stroke="#b4874a55"/><path d="M63 63 C 55 40, 30 45, 21 21" stroke="#1f4fa3" stroke-width="4" fill="none" stroke-linecap="round"/><circle cx="21" cy="49" r="5" fill="#e63946" stroke="#fff" stroke-width="1.5"/><circle cx="49" cy="35" r="5" fill="#2a9d8f" stroke="#fff" stroke-width="1.5"/></svg><span><b>משחק לוח: מסע הגמל</b><small>1–4 שחקנים על אותו מסך · מגלגלים קוביה, עונים בארמית ומתקדמים מבבל לירושלים</small></span></button><button class="bcta" id="m3Btn"><svg viewBox="0 0 84 70"><defs><linearGradient id="m3g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a2614"/><stop offset="1" stop-color="#1a120c"/></linearGradient></defs><rect width="84" height="70" fill="url(#m3g)"/><path d="M42 12L78 34L42 56L6 34Z" fill="#efe3c4" stroke="#2b1d10" stroke-width="2"/><path d="M42 18L68 34L42 50L16 34Z" fill="#e3d1a6"/><path d="M6 34L42 56L78 34L78 38L42 60L6 38Z" fill="#2b1d10"/><path d="M42 12L51 17.5L45 21L36 15.5Z" fill="#b3243b"/><path d="M60 23L69 28.5L63 32L54 26.5Z" fill="#1d8a8a"/><path d="M15 39.5L24 45L30 41.5L21 36Z" fill="#d99a1e"/><circle cx="40" cy="30" r="4" fill="#e63946"/><rect x="38.8" y="22" width="2.4" height="8" fill="#e63946"/><circle cx="40" cy="22" r="2.6" fill="#e63946"/><rect x="48" y="36" width="6" height="6" rx="1" fill="#fbf7ee" stroke="#999"/><circle cx="51" cy="39" r="1" fill="#b3243b"/></svg><span><b>סוחרי בבל · תלת־ממד</b><small>משחק מסחר לכמה שחקנים: קונים ערים בבבל ובארץ ישראל, בונים בתי מדרש – וכל עסקה בשאלה בארמית</small></span></button><button class="bcta" id="rkBtn"><svg viewBox="0 0 84 70"><rect width="84" height="70" fill="#0d2b3e"/><polygon points="14.0,36.5,19.6,33.2,19.6,26.7,14.0,23.5,8.4,26.8,8.4,33.3" fill="#e63946" stroke="#0d2b3e" stroke-width="1"/><polygon points="25.3,36.5,30.9,33.2,30.9,26.7,25.3,23.5,19.7,26.8,19.7,33.3" fill="#e63946" stroke="#0d2b3e" stroke-width="1"/><polygon points="19.6,46.3,25.2,43.0,25.2,36.5,19.6,33.3,14.0,36.6,14.0,43.1" fill="#2a9d8f" stroke="#0d2b3e" stroke-width="1"/><polygon points="30.9,46.3,36.5,43.0,36.5,36.5,30.9,33.3,25.3,36.6,25.3,43.1" fill="#2a9d8f" stroke="#0d2b3e" stroke-width="1"/><polygon points="36.6,36.5,42.2,33.2,42.2,26.7,36.6,23.5,31.0,26.8,31.0,33.3" fill="#c9a227" stroke="#0d2b3e" stroke-width="1"/><polygon points="47.9,36.5,53.5,33.2,53.5,26.7,47.9,23.5,42.3,26.8,42.3,33.3" fill="#c9a227" stroke="#0d2b3e" stroke-width="1"/><polygon points="42.2,26.7,47.8,23.4,47.8,16.9,42.2,13.7,36.6,17.0,36.6,23.5" fill="#c9a227" stroke="#0d2b3e" stroke-width="1"/><polygon points="53.5,26.7,59.1,23.4,59.1,16.9,53.5,13.7,47.9,17.0,47.9,23.5" fill="#e63946" stroke="#0d2b3e" stroke-width="1"/><polygon points="59.2,36.5,64.8,33.2,64.8,26.7,59.2,23.5,53.6,26.8,53.6,33.3" fill="#2a9d8f" stroke="#0d2b3e" stroke-width="1"/><polygon points="70.5,36.5,76.1,33.2,76.1,26.7,70.5,23.5,64.9,26.8,64.9,33.3" fill="#2a9d8f" stroke="#0d2b3e" stroke-width="1"/><polygon points="64.8,46.3,70.4,43.0,70.4,36.5,64.8,33.3,59.2,36.6,59.2,43.1" fill="#2a9d8f" stroke="#0d2b3e" stroke-width="1"/><polygon points="53.5,46.3,59.1,43.0,59.1,36.5,53.5,33.3,47.9,36.6,47.9,43.1" fill="#c9a227" stroke="#0d2b3e" stroke-width="1"/><circle cx="25" cy="30" r="5" fill="#fff"/><text x="25" y="33" font-size="8" text-anchor="middle" font-weight="800" fill="#e63946">5</text><circle cx="65" cy="35" r="5" fill="#fff"/><text x="65" y="38" font-size="8" text-anchor="middle" font-weight="800" fill="#2a9d8f">3</text></svg><span><b>מלכי רבנן · תלת־ממד</b><small>משחק אסטרטגיה על מפת ארץ ישראל, סוריא ובבל: תלמידים, קושיות וזכייה באזורים – וכל קושיא בשאלה בארמית</small></span></button><div class="sec"><span>רמה ${lvl()}: ${done} מתוך ${us.length} יחידות</span><button id="prac" ${anyDone?'':'disabled'}>חזרה כללית</button></div>`;
   h+=us.map((u,i)=>{const p=S.prog[u.key]||0,lock=i>0&&!((S.prog[us[i-1].key]||0)>=1);if(!lock&&p<1&&cur<0)cur=i;
     return `<div class="nw" style="--x:${offs[i%8]}px"><button class="node ${lock?'lock':''} ${p>=3?'done':''} ${cur===i?'cur':''}" data-u="${i}" style="--p:${Math.min(p,3)/3*100}%" aria-label="${esc(u.t)}${lock?' (נעול)':''}"><span class="ni${u.L?' sy':(kids()?'':' num')}">${kids()||u.L?esc(u.ic):HN(i+1)}</span></button><div class="nl">${esc(u.t)}<small>${Math.min(p,3)}/3 שיעורים</small></div></div>`}).join('');
   h+=`<p class="note">${kids()?'במצב ילדים יש תמונות ואין לבבות – טועים ולומדים.':'במצב מבוגרים יש 5 לבבות בכל שיעור והערות לשון אחרי כל תשובה.'} כל רמה פתוחה לבחירה; בתוך רמה, יחידה נפתחת אחרי שיעור אחד ביחידה שלפניה. הניקוד בבבלית לפי הדפוסים המקובלים; לירושלמי ולסורית אין כאן ניקוד. בכפתור הספר למעלה – מילון ארמי–עברי של כל המילים.</p>`;
@@ -512,6 +555,8 @@ function renderHome(){
 $('#tabs').addEventListener('click',e=>{const b=e.target.closest('.tab');if(!b)return;S.track=b.dataset.t;save();renderHome();window.scrollTo({top:0})});
 $('#path').addEventListener('click',e=>{
   if(e.target.closest('#boardBtn')){openBoard();return}
+  if(e.target.closest('#m3Btn')){m3Open();return}
+  if(e.target.closest('#rkBtn')){rkOpen();return}
   const lb=e.target.closest('.lvl');if(lb){S.lvl[S.track]=+lb.dataset.g;save();renderHome();return}
   if(e.target.closest('#prac')){startPractice();return}
   const b=e.target.closest('.node');if(!b)return;const us=units(),i=+b.dataset.u;
@@ -838,6 +883,500 @@ $('#qsi').addEventListener('click',e=>{if(!G||!G.q||!G.q.p.human||G.q.done)retur
   const k=e.target.closest('[data-qk]');if(k){const id=+k.dataset.qk;if(!q.built.includes(id)){q.built.push(id);drawQTiles()}return}
   const r=e.target.closest('[data-qb]');if(r){q.built=q.built.filter(x=>x!==+r.dataset.qb);drawQTiles()}});
 $('#qsi').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.id==='qt'){e.preventDefault();checkQ()}});
+/* ---------- 3D TRADING GAME: סוחרי בבל ---------- */
+const M3D={1:{name:'קל',opts:4,time:0,type:0,build:0,bot:.75,xp:15},2:{name:'קשה',opts:6,time:20,type:.3,build:.6,bot:.85,xp:25},3:{name:'קשה מאוד',opts:6,time:10,type:.55,build:.8,bot:.92,xp:40,all:true}};
+const GRP=[{c:'#b5532d',n:'נהרדעא ופומבדיתא',h:50},{c:'#d99a1e',n:'סורא ומחוזא',h:50},{c:'#6b8e23',n:'ערי בבל',h:100},{c:'#1d8a8a',n:'הגליל התחתון',h:100},{c:'#2c4fa8',n:'הגליל המערבי',h:150},{c:'#6f3c8f',n:'השפלה',h:150},{c:'#b3243b',n:'דרום הארץ',h:200},{c:'#a8862a',n:'יהודה',h:200}];
+const P=(n,g,price)=>({t:'prop',n,g,price});
+const TL=[{t:'go',n:'בָּבָא',sub:'יציאה · +200'},P('נהרדעא',0,60),{t:'q',n:'בעיא'},P('פומבדיתא',0,60),{t:'tax',n:'מכסא',amt:100},{t:'riv',n:'נהר פרת',price:200},P('סורא',1,100),{t:'luck',n:'מזלא'},P('מחוזא',1,100),P('מתא מחסיא',1,120),
+{t:'study',n:'בית המדרש',sub:'ביקור'},P('נרש',2,140),{t:'util',n:'בית הבד',price:150},P('הוצל',2,140),P('שכנציב',2,160),{t:'riv',n:'נהר דיגלת',price:200},P('ציפורי',3,180),{t:'q',n:'בעיא'},P('אושא',3,180),P('טבריה',3,200),
+{t:'rest',n:'שבתא',sub:'מנוחה'},P('שפרעם',4,220),{t:'luck',n:'מזלא'},P('בית שערים',4,220),P('עכו',4,240),{t:'riv',n:'נהר ירדנא',price:200},P('קיסרין',5,260),P('לוד',5,260),{t:'util',n:'בית הרחיים',price:150},P('יבנה',5,280),
+{t:'gostudy',n:'לבית המדרש!',sub:'ענו כדי לצאת'},P('בני ברק',6,300),P('יריחו',6,300),{t:'q',n:'בעיא'},P('חברון',6,320),{t:'riv',n:'אורחא דימא',price:200},{t:'luck',n:'מזלא'},P('בית לחם',7,350),{t:'tax',n:'מכסא רבא',amt:150},P('ירושלים',7,400)];
+TL.forEach((x,i)=>{x.i=i;if(x.t==='prop'){const b=Math.max(2,Math.round(x.price*.04)*2);x.rent=[b,b*2,b*5,b*15,b*35];x.hc=GRP[x.g].h}});
+const LUCK=[
+ {a:'לְפוּם צַעֲרָא אַגְרָא',h:'לפי הצער – השכר',e:'טרחתם במסחר: קבלו 100 זוז',f:p=>{p.cash+=100}},
+ {a:'דִּינָא דְּמַלְכוּתָא דִּינָא',h:'חוק המלכות – חוק',e:'מס המלך: שלמו 75 זוז',f:p=>{p.cash-=75}},
+ {a:'אַגְרָא דְּכַלָּה דּוּחְקָא',h:'שכר הכלה – הדוחק',e:'נדחקתם בירחי כלה: קבלו 50 זוז',f:p=>{p.cash+=50}},
+ {a:'תָּא שְׁמַע',h:'בוא ושמע',e:'רוצו לבָּבָא וקבלו 200 זוז',mv:0},
+ {a:'תֵּיקוּ',h:'תעמוד (השאלה) במקומה',e:'עומדים במקום: מפסידים את התור הבא',f:p=>{p.skip=1}},
+ {a:'חַבְרָךְ חַבְרָא אִית לֵיהּ',h:'לחברך יש חבר',e:'הסוד שגליתם התפרסם: שלמו 25 זוז לכל שחקן',f:(p,M)=>{M.ps.forEach(o=>{if(o!==p&&!o.out){o.cash+=25;p.cash-=25}})}},
+ {a:'שְׁמַע מִינַּהּ תְּלָת',h:'למד ממנה שלוש',e:'התקדמו 3 משבצות',step:3},
+ {a:'אַגְרָא דְּתַעֲנִיתָא צִדְקְתָא',h:'שכר התענית – הצדקה',e:'תנו 50 זוז לצדקה',f:p=>{p.cash-=50}}];
+const TCOL=['#e63946','#2a9d8f','#f08a24','#6a4c93'];
+let M=null,M3SU=null,THREEP=null,R3=null;
+const zz=n=>n.toLocaleString('he-IL')+' זוז';
+function loadThree(){if(window.THREE)return Promise.resolve();if(THREEP)return THREEP;
+  THREEP=new Promise((res,rej)=>{const s=document.createElement('script');s.src='https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js';s.onload=()=>res();s.onerror=()=>{THREEP=null;rej(new Error('load'))};document.head.appendChild(s)});return THREEP}
+function m3Open(){M3SU=M3SU||{n:2,bot:false,diff:S.bdiff||1,len:20,names:(S.bnames||['','','',''])};M3SU.track=S.track;M3SU.lvl=lvl();
+  $('#m3').classList.add('on');document.body.style.overflow='hidden';m3Setup()}
+function m3Close(){if(M&&M.tmr)clearInterval(M.tmr);M=null;if(R3){R3.renderer.setAnimationLoop(null)}$('#m3').classList.remove('on');$('#m3q').classList.remove('on');document.body.style.overflow='';renderHome()}
+function m3Setup(){const D=M3D[M3SU.diff];$('#m3').classList.add('setup');$('#m3setup').style.display='';$('#m3bar').style.display='none';$('#m3pl').innerHTML='';
+  $('#m3si').innerHTML=`<h2>סוחרי בבל</h2><p class="lead">משחק מסחר על ערי בבל וארץ ישראל. מגלגלים שתי קוביות, קונים ערים, גובים שכירות ובונים בתי מדרש – אבל כל קנייה וכל בנייה דורשות תשובה נכונה בארמית. מי שעונה נכון לפני תשלום שכירות מקבל חצי הנחה. בסוף הסיבובים מנצח העשיר מכולם.</p>
+  <div class="fld">כמה שחקנים?</div><div class="chips">${[1,2,3,4].map(n=>`<button data-n="${n}" aria-pressed="${M3SU.n===n}">${n}</button>`).join('')}</div>
+  <div class="fld">שמות</div><div class="names">${Array.from({length:M3SU.n},(_,i)=>`<label><span class="dot" style="background:${TCOL[i]}">${i+1}</span><input data-nm="${i}" maxlength="14" value="${esc(M3SU.names[i]||'')}" placeholder="שחקן ${i+1}"></label>`).join('')}</div>
+  ${sw('m3Bot',M3SU.bot||M3SU.n===1,'גמלא משחק איתכם','המחשב קונה, בונה ועונה על שאלות כמו כולם')}
+  <div class="fld">רמת הקושי</div><div class="chips">${[1,2,3].map(d=>`<button data-d="${d}" aria-pressed="${M3SU.diff===d}">${M3D[d].name}</button>`).join('')}</div>
+  <p class="lead" style="margin:8px 0 0">${D.time?D.time+' שניות לשאלה, ':''}${D.opts} תשובות לבחירה${D.type?', הקלדה והרכבת משפטים':''}${D.all?', שאלות מכל הרמות':''}.</p>
+  <div class="fld">אורך המשחק</div><div class="chips">${[[12,'קצר · 12 סיבובים'],[20,'רגיל · 20 סיבובים'],[0,'עד פשיטת רגל']].map(([l,n])=>`<button data-len="${l}" aria-pressed="${M3SU.len===l}">${n}</button>`).join('')}</div>
+  <div class="fld">מסלול</div><div class="chips">${Object.values(TRACKS).map(t=>`<button data-t="${t.key}" aria-pressed="${M3SU.track===t.key}">${esc(t.tab)}</button>`).join('')}</div>
+  ${D.all?'':`<div class="fld">רמת השאלות</div><div class="chips">${[[1,'מתחילים'],[2,'ממשיכים'],[3,'מתקדמים'],[0,'הכול']].map(([g,n])=>`<button data-g="${g}" aria-pressed="${M3SU.lvl===g}">${n}</button>`).join('')}</div>`}
+  <button class="big" id="m3Go" style="margin-top:22px">פותחים את השוק</button><p class="note" id="m3load"></p>`;
+  if(M3SU.n===1)M3SU.bot=true}
+$('#m3si').addEventListener('input',e=>{const i=e.target.dataset&&e.target.dataset.nm;if(i!==undefined)M3SU.names[+i]=e.target.value});
+$('#m3si').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.n){M3SU.n=+b.dataset.n;m3Setup();return}
+  if(b.id==='m3Bot'){M3SU.bot=!(M3SU.bot||M3SU.n===1);m3Setup();return}
+  if(b.dataset.d){M3SU.diff=+b.dataset.d;m3Setup();return}
+  if(b.dataset.len!==undefined){M3SU.len=+b.dataset.len;m3Setup();return}
+  if(b.dataset.t){M3SU.track=b.dataset.t;m3Setup();return}
+  if(b.dataset.g!==undefined){M3SU.lvl=+b.dataset.g;m3Setup();return}
+  if(b.id==='m3Go'){b.disabled=true;$('#m3load').textContent='טוען את הלוח בתלת־ממד…';
+    loadThree().then(()=>document.fonts?Promise.race([Promise.all([document.fonts.load("900 40px 'Frank Ruhl Libre'"),document.fonts.load('600 30px Rubik')]),wait(2500)]).catch(()=>{}):0).then(()=>{try{m3Start()}catch(err){$('#m3load').textContent='הלוח בתלת־ממד לא נפתח במכשיר הזה (אין תמיכה ב־WebGL).';b.disabled=false}})
+      .catch(()=>{$('#m3load').textContent='לא הצלחנו לטעון את מנוע התלת־ממד. בדקו את החיבור לאינטרנט ונסו שוב.';b.disabled=false})}});
+
+/* ---- 3D scene ---- */
+const BW=2048,BU=11,CC=BW*1.5/11,CT=BW*(8/11)/9;
+function tileRect(i){let cx,cy,rot,w;const W=BW,C=CC,T=CT;
+  if(i===0){return{cx:W-C/2,cy:W-C/2,rot:0,w:C,corner:1}}if(i===10)return{cx:C/2,cy:W-C/2,rot:Math.PI/2,w:C,corner:1};
+  if(i===20)return{cx:C/2,cy:C/2,rot:Math.PI,w:C,corner:1};if(i===30)return{cx:W-C/2,cy:C/2,rot:-Math.PI/2,w:C,corner:1};
+  if(i<10){cx=W-C-(i-.5)*T;cy=W-C/2;rot=0}else if(i<20){cx=C/2;cy=W-C-(i-10-.5)*T;rot=Math.PI/2}else if(i<30){cx=C+(i-20-.5)*T;cy=C/2;rot=Math.PI}else{cx=W-C/2;cy=C+(i-30-.5)*T;rot=-Math.PI/2}
+  return{cx,cy,rot,w:T}}
+function tileWorld(i){const r=tileRect(i);const x=r.cx/BW*BU-BU/2,z=r.cy/BW*BU-BU/2;
+  const side=i<10?0:i<20?1:i<30?2:3;const inw=[[0,-1],[1,0],[0,1],[-1,0]][side],along=[[1,0],[0,1],[-1,0],[0,-1]][side];return{x,z,inw,along,corner:!!r.corner}}
+function fitText(ctx,txt,maxW,size,weight,fam){let s=size;ctx.font=`${weight} ${s}px ${fam}`;while(ctx.measureText(txt).width>maxW&&s>14){s-=2;ctx.font=`${weight} ${s}px ${fam}`}return s}
+function drawLines(ctx,txt,y,maxW,size,weight,fam){const one=fitText(ctx,txt,maxW,size,weight,fam);
+  if(one>=size*.78||!txt.includes(' ')){ctx.fillText(txt,0,y);return}
+  const ws=txt.split(' '),mid=Math.ceil(ws.length/2),a=ws.slice(0,mid).join(' '),b=ws.slice(mid).join(' ');
+  const s=Math.min(fitText(ctx,a,maxW,size*.9,weight,fam),fitText(ctx,b,maxW,size*.9,weight,fam));ctx.font=`${weight} ${s}px ${fam}`;ctx.fillText(a,0,y-s*.55);ctx.fillText(b,0,y+s*.55)}
+function boardTexture(){const cv=document.createElement('canvas');cv.width=cv.height=BW;const c=cv.getContext('2d');const SER="'Frank Ruhl Libre',serif",SAN="Rubik,sans-serif";
+  c.fillStyle='#efe3c4';c.fillRect(0,0,BW,BW);
+  const g=c.createRadialGradient(BW/2,BW/2,100,BW/2,BW/2,BW*.62);g.addColorStop(0,'#f6ecd2');g.addColorStop(1,'#e3d1a6');c.fillStyle=g;c.fillRect(CC,CC,BW-2*CC,BW-2*CC);
+  // centre: title + map ornament
+  c.save();c.translate(BW/2,BW/2);c.strokeStyle='#8a6a32';c.lineWidth=6;c.strokeRect(-BW/2+CC+40,-BW/2+CC+40,BW-2*CC-80,BW-2*CC-80);c.lineWidth=2;c.strokeRect(-BW/2+CC+56,-BW/2+CC+56,BW-2*CC-112,BW-2*CC-112);
+  c.globalAlpha=.18;c.strokeStyle='#1f4fa3';c.lineWidth=26;c.lineCap='round';c.beginPath();c.moveTo(-520,-380);c.bezierCurveTo(-200,-300,-260,80,60,140);c.bezierCurveTo(300,190,380,420,560,470);c.stroke();
+  c.lineWidth=16;c.beginPath();c.moveTo(-380,-520);c.bezierCurveTo(-60,-420,40,-200,260,-120);c.stroke();c.globalAlpha=1;
+  c.rotate(-Math.PI/4);c.direction='rtl';c.textAlign='center';c.fillStyle='#3a2a14';c.font=`900 150px ${SER}`;c.fillText('סוחרי בבל',0,-10);
+  c.font=`500 54px ${SER}`;c.fillStyle='#6b4f24';c.fillText('מסחר, מסע ולשון הגמרא',0,80);
+  c.font=`700 40px ${SAN}`;c.fillStyle='#8a6a32';c.fillText('מבבל ועד ירושלים',0,150);c.restore();
+  for(let i=0;i<40;i++){const r=tileRect(i),tl=TL[i],h=CC;c.save();c.translate(r.cx,r.cy);c.rotate(r.rot);const w=r.w;
+    c.fillStyle=(i%2)?'#f3e9cf':'#efe3c4';c.fillRect(-w/2,-h/2,w,h);c.strokeStyle='#5b4422';c.lineWidth=3;c.strokeRect(-w/2,-h/2,w,h);
+    c.direction='rtl';c.textAlign='center';c.textBaseline='middle';c.fillStyle='#2a1f14';
+    if(r.corner){const col={go:'#1f4fa3',study:'#5c7820',rest:'#a8862a',gostudy:'#9c2a3d'}[tl.t];c.fillStyle=col;c.globalAlpha=.16;c.fillRect(-w/2,-h/2,w,h);c.globalAlpha=1;
+      c.save();c.rotate(Math.PI/4);c.fillStyle=col;c.font=`900 62px ${SER}`;fitText(c,tl.n,w*1.15,66,900,SER);c.fillText(tl.n,0,-20);c.font=`600 34px ${SAN}`;c.fillStyle='#3a2a14';c.fillText(tl.sub||'',0,44);c.restore()}
+    else if(tl.t==='prop'){c.fillStyle=GRP[tl.g].c;c.fillRect(-w/2,-h/2,w,h*.22);c.strokeRect(-w/2,-h/2,w,h*.22);c.fillStyle='#2a1f14';
+      drawLines(c,tl.n,-h*.02,w*.86,44,900,SER);c.font=`600 30px ${SAN}`;c.fillStyle='#5b4422';c.fillText(tl.price+' זוז',0,h*.36)}
+    else{c.fillStyle='#2a1f14';drawLines(c,tl.n,-h*.3,w*.86,36,900,SER);
+      c.save();c.translate(0,h*.06);c.lineWidth=7;c.strokeStyle=c.fillStyle='#1f4fa3';
+      if(tl.t==='riv'){for(let k=-1;k<=1;k++){c.beginPath();for(let x=-50;x<=50;x+=5)c.lineTo(x,k*24+Math.sin(x/9)*8);c.stroke()}}
+      else if(tl.t==='util'){c.strokeStyle='#6b4f24';c.beginPath();c.arc(0,0,42,0,7);c.stroke();for(let k=0;k<8;k++){c.beginPath();c.moveTo(0,0);c.lineTo(Math.cos(k*.785)*42,Math.sin(k*.785)*42);c.stroke()}}
+      else if(tl.t==='q'){c.fillStyle='#9c2a3d';c.font=`900 96px ${SER}`;c.fillText('?',0,4)}
+      else if(tl.t==='luck'){c.fillStyle='#d99a1e';c.beginPath();for(let k=0;k<10;k++){const a=k*Math.PI/5-Math.PI/2,rr=k%2?20:48;c.lineTo(Math.cos(a)*rr,Math.sin(a)*rr)}c.closePath();c.fill()}
+      else if(tl.t==='tax'){c.fillStyle='#a8862a';for(let k=0;k<3;k++){c.beginPath();c.ellipse(0,18-k*16,40,13,0,0,7);c.fill();c.strokeStyle='#6b4f24';c.lineWidth=3;c.stroke()}}
+      c.restore();c.font=`600 30px ${SAN}`;c.fillStyle='#5b4422';c.fillText(tl.price?tl.price+' זוז':tl.amt?'שלמו '+tl.amt:tl.t==='q'?'שאלה · +100':'קלף',0,h*.36)}
+    c.restore()}
+  c.strokeStyle='#3a2a14';c.lineWidth=10;c.strokeRect(5,5,BW-10,BW-10);c.lineWidth=5;c.strokeRect(CC,CC,BW-2*CC,BW-2*CC);
+  return cv}
+function woodTexture(){const cv=document.createElement('canvas');cv.width=cv.height=1024;const c=cv.getContext('2d');c.fillStyle='#4a2f1c';c.fillRect(0,0,1024,1024);
+  for(let i=0;i<260;i++){const y=Math.random()*1024;c.strokeStyle=`rgba(${20+Math.random()*40},${10+Math.random()*20},0,${.08+Math.random()*.18})`;c.lineWidth=1+Math.random()*4;c.beginPath();c.moveTo(0,y);for(let x=0;x<=1024;x+=32)c.lineTo(x,y+Math.sin(x/90+i)*6);c.stroke()}return cv}
+function deckTexture(txt,col){const cv=document.createElement('canvas');cv.width=512;cv.height=320;const c=cv.getContext('2d');c.fillStyle=col;c.fillRect(0,0,512,320);c.strokeStyle='#fff8';c.lineWidth=10;c.strokeRect(18,18,476,284);
+  c.direction='rtl';c.textAlign='center';c.textBaseline='middle';c.fillStyle='#fff';c.font="900 110px 'Frank Ruhl Libre',serif";c.fillText(txt,256,170);return cv}
+function pipTex(v){const cv=document.createElement('canvas');cv.width=cv.height=256;const c=cv.getContext('2d');c.fillStyle='#fbf7ee';c.fillRect(0,0,256,256);c.strokeStyle='#e5dcc8';c.lineWidth=10;c.strokeRect(0,0,256,256);
+  const pos={1:[[128,128]],2:[[64,64],[192,192]],3:[[64,64],[128,128],[192,192]],4:[[64,64],[192,64],[64,192],[192,192]],5:[[64,64],[192,64],[128,128],[64,192],[192,192]],6:[[64,60],[192,60],[64,128],[192,128],[64,196],[192,196]]}[v];
+  c.fillStyle=v===1?'#b3243b':'#1b1b1b';pos.forEach(([x,y])=>{c.beginPath();c.arc(x,y,v===1?30:24,0,7);c.fill()});return cv}
+function makeR3(){const T=window.THREE,stage=$('#m3stage');const renderer=new T.WebGLRenderer({antialias:true,alpha:false});
+  renderer.setPixelRatio(Math.min(2,window.devicePixelRatio||1));renderer.shadowMap.enabled=true;renderer.shadowMap.type=T.PCFSoftShadowMap;
+  renderer.outputEncoding=T.sRGBEncoding;
+  stage.appendChild(renderer.domElement);const scene=new T.Scene();scene.background=new T.Color('#1a120c');scene.fog=new T.Fog('#1a120c',26,60);
+  const camera=new T.PerspectiveCamera(40,1,.1,200);
+  scene.add(new T.HemisphereLight('#fff4e0','#4a3018',.7));
+  const sun=new T.DirectionalLight('#ffeccc',.95);sun.position.set(-6,14,8);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);const sc=sun.shadow.camera;sc.left=-9;sc.right=9;sc.top=9;sc.bottom=-9;sc.near=1;sc.far=40;sun.shadow.bias=-.0005;scene.add(sun);
+  const fill=new T.PointLight('#ffb070',.5,40);fill.position.set(7,6,-6);scene.add(fill);
+  const wood=new T.CanvasTexture(woodTexture());wood.wrapS=wood.wrapT=T.RepeatWrapping;wood.repeat.set(3,3);wood.encoding=T.sRGBEncoding;
+  const table=new T.Mesh(new T.PlaneGeometry(80,80),new T.MeshStandardMaterial({map:wood,roughness:.85}));table.rotation.x=-Math.PI/2;table.position.y=-.01;table.receiveShadow=true;scene.add(table);
+  const bt=new T.CanvasTexture(boardTexture());bt.encoding=T.sRGBEncoding;bt.anisotropy=renderer.capabilities.getMaxAnisotropy();
+  const side=new T.MeshStandardMaterial({color:'#2b1d10',roughness:.6});
+  const board=new T.Mesh(new T.BoxGeometry(BU,.32,BU),[side,side,new T.MeshStandardMaterial({map:bt,roughness:.75}),side,side,side]);board.position.y=.16;board.receiveShadow=true;board.castShadow=true;scene.add(board);
+  const decks=[['בעיא','#9c2a3d',-1.9,1.9],['מזלא','#a8862a',1.9,-1.9]].map(([t,col,x,z])=>{const tx=new T.CanvasTexture(deckTexture(t,col));tx.encoding=T.sRGBEncoding;const sm=new T.MeshStandardMaterial({color:col,roughness:.5});
+    const m=new T.Mesh(new T.BoxGeometry(1.7,.16,1.06),[sm,sm,new T.MeshStandardMaterial({map:tx,roughness:.5}),sm,sm,sm]);m.position.set(x,.4,z);m.rotation.y=Math.PI/4;m.castShadow=true;m.receiveShadow=true;scene.add(m);return m});
+  const dmats=[3,4,1,6,2,5].map(v=>{const t=new T.CanvasTexture(pipTex(v));t.encoding=T.sRGBEncoding;return new T.MeshStandardMaterial({map:t,roughness:.35})});
+  const dice=[0,1].map(k=>{const d=new T.Mesh(new T.BoxGeometry(.56,.56,.56),dmats);d.castShadow=true;d.position.set(1.6+(k?.35:-.35),.6,1.6);scene.add(d);return d});
+  const R={T,renderer,scene,camera,board,dice,tokens:[],marks:{},houses:{},anim:[],cam:{th:0,ph:.92,r:18,tx:0,tz:.4}};
+  const ray=new T.Raycaster(),v2=new T.Vector2();
+  // simple orbit controls
+  const pts=new Map();let moved=0,pinch0=0,r0=0;const el=renderer.domElement;el.style.touchAction='none';
+  el.addEventListener('pointerdown',e=>{el.setPointerCapture(e.pointerId);pts.set(e.pointerId,{x:e.clientX,y:e.clientY});moved=0;if(pts.size===2){const a=[...pts.values()];pinch0=Math.hypot(a[0].x-a[1].x,a[0].y-a[1].y);r0=R.cam.r}});
+  el.addEventListener('pointermove',e=>{const p=pts.get(e.pointerId);if(!p)return;const dx=e.clientX-p.x,dy=e.clientY-p.y;p.x=e.clientX;p.y=e.clientY;moved+=Math.abs(dx)+Math.abs(dy);
+    if(pts.size===1){R.cam.th-=dx*.006;R.cam.ph=Math.min(1.3,Math.max(.3,R.cam.ph-dy*.005))}else if(pts.size===2){const a=[...pts.values()];const d=Math.hypot(a[0].x-a[1].x,a[0].y-a[1].y);if(pinch0)R.cam.r=Math.min(34,Math.max(7,r0*pinch0/d))}});
+  const up=e=>{const was=pts.size;pts.delete(e.pointerId);if(was===1&&moved<8){const rc=el.getBoundingClientRect();v2.set((e.clientX-rc.left)/rc.width*2-1,-((e.clientY-rc.top)/rc.height)*2+1);ray.setFromCamera(v2,camera);const hit=ray.intersectObject(board)[0];if(hit)m3TileAt(hit.point.x,hit.point.z)}};
+  el.addEventListener('pointerup',up);el.addEventListener('pointercancel',e=>pts.delete(e.pointerId));
+  el.addEventListener('wheel',e=>{e.preventDefault();R.cam.r=Math.min(34,Math.max(7,R.cam.r*(1+Math.sign(e.deltaY)*.08)))},{passive:false});
+  const resize=()=>{const w=stage.clientWidth,h=stage.clientHeight;if(!w||!h)return;renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();
+    const fh=2*Math.atan(Math.tan(20*Math.PI/180)*camera.aspect),port=camera.aspect<.9;R.port=port;R.fitR=Math.max(14,(BU*(port?.53:.6))/Math.tan(fh/2)+(port?0:3));R.cam.ph=port?.62:.85;R.cam.r=R.fitR*(port?1:.95)};
+  R.resize=resize;new ResizeObserver(resize).observe(stage);
+  R.tick=now=>{const c=R.cam;camera.position.set(c.tx+c.r*Math.sin(c.ph)*Math.sin(c.th),c.r*Math.cos(c.ph),c.tz+c.r*Math.sin(c.ph)*Math.cos(c.th));camera.lookAt(c.tx,0,c.tz);
+    R.anim=R.anim.filter(a=>a(now)!==false);renderer.render(scene,camera)};
+  return R}
+function pawn(col){const T=R3.T,pts=[[0,0],[.26,0],[.27,.05],[.2,.1],[.12,.18],[.09,.42],[.14,.48],[.12,.52],[.06,.56],[0,.56]].map(([x,y])=>new T.Vector2(x,y));
+  const mat=new T.MeshStandardMaterial({color:col,roughness:.28,metalness:.25});const g=new T.Group();const body=new T.Mesh(new T.LatheGeometry(pts,40),mat);body.castShadow=true;g.add(body);
+  const head=new T.Mesh(new T.SphereGeometry(.13,32,20),mat);head.position.y=.64;head.castShadow=true;g.add(head);g.scale.setScalar(1.15);return g}
+function houseMesh(){const T=R3.T,g=new T.Group();const b=new T.Mesh(new T.BoxGeometry(.17,.13,.17),new T.MeshStandardMaterial({color:'#f1e6cf',roughness:.7}));b.position.y=.065;b.castShadow=true;g.add(b);
+  const r=new T.Mesh(new T.ConeGeometry(.15,.11,4),new T.MeshStandardMaterial({color:'#b5532d',roughness:.6}));r.position.y=.185;r.rotation.y=Math.PI/4;r.castShadow=true;g.add(r);return g}
+const TOP=.33;
+function tokPos(pi,tile){const w=tileWorld(tile);const here=M.ps.filter(p=>!p.out&&p.pos===tile);const k=here.indexOf(M.ps[pi]);const n=here.length;
+  const offs=n<=1?[[0,0]]:[[-.2,-.2],[.2,-.2],[-.2,.2],[.2,.2],[0,0]];const o=offs[Math.max(0,k)%offs.length];
+  const back=w.corner?.0:-.12;return{x:w.x+w.along[0]*o[0]+w.inw[0]*(o[1]+back),z:w.z+w.along[1]*o[0]+w.inw[1]*(o[1]+back)}}
+function placeTokens(){M.ps.forEach((p,i)=>{if(!p.mesh)return;p.mesh.visible=!p.out;if(p.out)return;const q=tokPos(i,p.pos);p.mesh.position.set(q.x,TOP,q.z)})}
+function hop(p,to){return new Promise(res=>{const i=M.ps.indexOf(p),a=p.mesh.position.clone(),q=tokPos(i,to),t0=performance.now(),dur=200;
+  R3.anim.push(now=>{const k=Math.min(1,(now-t0)/dur),e=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2;p.mesh.position.set(a.x+(q.x-a.x)*e,TOP+Math.sin(k*Math.PI)*.45,a.z+(q.z-a.z)*e);if(k>=1){res();return false}})})}
+async function walk(p,steps){for(let s=0;s<steps;s++){p.pos=(p.pos+1)%40;if(p.pos===0){p.cash+=200;m3Msg(`${p.name} עבר/ה בבָּבָא: +200 זוז`);tone([880,1100])}else tone([380+s*40],'sine');await hop(p,p.pos);if(!M)return}placeTokens()}
+async function jump(p,to){p.pos=to;await hop(p,to);placeTokens()}
+function rollDice(){const T=R3.T,vals=[1+Math.floor(Math.random()*6),1+Math.floor(Math.random()*6)];
+  const face={1:[0,0,0],6:[Math.PI,0,0],2:[-Math.PI/2,0,0],5:[Math.PI/2,0,0],3:[0,0,Math.PI/2],4:[0,0,-Math.PI/2]};
+  return Promise.all(R3.dice.map((d,k)=>new Promise(res=>{const qf=new T.Quaternion().setFromEuler(new T.Euler(...face[vals[k]]));const qy=new T.Quaternion().setFromAxisAngle(new T.Vector3(0,1,0),Math.random()*6.28);const qEnd=qy.multiply(qf);
+    const start=new T.Vector3(1.6+(k?1:-1)*1.4,2.8,4.4),end=new T.Vector3(1.6+(k?.38:-.38)+(Math.random()-.5)*.2,.6,1.6+(Math.random()-.5)*.4);const spin=new T.Vector3(Math.random()*12+6,Math.random()*12+6,Math.random()*12+6);const t0=performance.now(),dur=900+k*120;const q0=new T.Quaternion();
+    R3.anim.push(now=>{const t=Math.min(1,(now-t0)/dur);const e=1-Math.pow(1-t,3);d.position.lerpVectors(start,end,e);d.position.y=end.y+Math.abs(Math.sin(t*Math.PI*2.2))*(1-t)*1.8;
+      if(t<.75){d.rotation.set(spin.x*t,spin.y*t,spin.z*t);q0.copy(d.quaternion)}else{d.quaternion.copy(q0).slerp(qEnd,(t-.75)/.25)}
+      if(t>=1){d.quaternion.copy(qEnd);res();return false}})}))).then(()=>vals)}
+function setMark(i){const T=R3.T,o=M.own[i];if(R3.marks[i]){R3.scene.remove(R3.marks[i]);delete R3.marks[i]}if(o===undefined)return;const w=tileWorld(i);
+  const m=new T.Mesh(new T.CylinderGeometry(.11,.11,.05,28),new T.MeshStandardMaterial({color:M.ps[o].col,roughness:.35,metalness:.2}));m.position.set(w.x-w.inw[0]*.5,TOP+.025,w.z-w.inw[1]*.5);m.castShadow=true;R3.scene.add(m);R3.marks[i]=m}
+function setHouses(i){const n=M.houses[i]||0;(R3.houses[i]||[]).forEach(h=>R3.scene.remove(h));R3.houses[i]=[];const w=tileWorld(i);
+  for(let k=0;k<n;k++){const h=houseMesh();const off=(k-(n-1)/2)*.24;h.position.set(w.x+w.inw[0]*.5+w.along[0]*off,TOP,w.z+w.inw[1]*.5+w.along[1]*off);h.rotation.y=Math.atan2(w.inw[0],w.inw[1]);R3.scene.add(h);R3.houses[i].push(h)}}
+function focusOn(tile){const w=tileWorld(tile);const c=R3.cam,sx=c.tx,sz=c.tz,sr=c.r,ex=w.x*.32,ez=w.z*.32+(R3.port?.9:.4),er=R3.fitR*(R3.port?.86:.82),t0=performance.now();R3.anim.push(now=>{const k=Math.min(1,(now-t0)/700),e=k*(2-k);c.tx=sx+(ex-sx)*e;c.tz=sz+(ez-sz)*e;c.r=sr+(er-sr)*e;if(k>=1)return false})}
+
+/* ---- game ---- */
+function m3Start(){const D=M3D[M3SU.diff],tr=TRACKS[M3SU.track];S.bnames=M3SU.names.slice(0,4);S.bdiff=M3SU.diff;save();
+  if(!R3)R3=makeR3();
+  Object.values(R3.marks).forEach(m=>R3.scene.remove(m));R3.marks={};Object.values(R3.houses).flat().forEach(h=>R3.scene.remove(h));R3.houses={};R3.tokens.forEach(t=>R3.scene.remove(t));R3.tokens=[];
+  const items=tr.units.filter(u=>D.all||!M3SU.lvl||u.g===M3SU.lvl).flatMap(u=>u.it);
+  const ps=Array.from({length:M3SU.n},(_,i)=>({name:(M3SU.names[i]||'').trim()||('שחקן '+(i+1)),col:TCOL[i],mark:String(i+1),human:true}));if(M3SU.bot)ps.push({name:'גמלא',col:'#c9a227',mark:'ג',human:false});
+  ps.forEach(p=>Object.assign(p,{cash:1500,pos:0,out:false,ok:0,study:0,skip:0}));
+  M={ps,cur:0,own:{},houses:{},round:1,len:M3SU.len,D,track:M3SU.track,deck:shuffle(items.slice()),di:0,luck:shuffle(LUCK.slice()),li:0,phase:'roll'};
+  ps.forEach((p,i)=>{p.mesh=pawn(p.col);R3.scene.add(p.mesh);R3.tokens.push(p.mesh)});placeTokens();
+  $('#m3').classList.remove('setup');$('#m3setup').style.display='none';$('#m3bar').style.display='';document.body.dataset.t=M.track;
+  R3.resize();R3.renderer.setAnimationLoop(R3.tick);m3Players();m3Turn()}
+function worth(p){let w=p.cash;for(const [i,o] of Object.entries(M.own))if(M.ps[o]===p){const t=TL[i];w+=t.price+(M.houses[i]||0)*(t.hc||0)}return w}
+function m3Players(){$('#m3pl').innerHTML=M.ps.map((p,i)=>`<div class="pl ${i===M.cur&&M.phase!=='over'?'cur':''} ${p.out?'outp':''}"><span class="dot" style="background:${p.col}">${esc(p.mark)}</span>${esc(p.name)} <small>${p.out?'פשט/ה רגל':zz(p.cash)}</small></div>`).join('')+
+  `<div class="pl rnd"><small>${M.len?'סיבוב '+Math.min(M.round,M.len)+' מתוך '+M.len:'סיבוב '+M.round}</small></div>`}
+function m3Msg(t){const m=$('#m3msg');if(m)m.textContent=t}
+function m3Btns(list){$('#m3btn').innerHTML=list.map(([id,txt,alt,dis])=>`<button class="big${alt?' alt':''}" data-a="${id}" ${dis?'disabled':''}>${txt}</button>`).join('')}
+const curP=()=>M.ps[M.cur];
+function ownerOf(i){const o=M.own[i];return o===undefined?null:M.ps[o]}
+function groupOwned(g,pi){return TL.filter(t=>t.t==='prop'&&t.g===g).every(t=>M.own[t.i]===pi)}
+function rentOf(i,dice){const t=TL[i],o=M.own[i];if(t.t==='prop'){const h=M.houses[i]||0;return h?t.rent[1+h]:(groupOwned(t.g,o)?t.rent[1]:t.rent[0])}
+  if(t.t==='riv'){const n=TL.filter(x=>x.t==='riv'&&M.own[x.i]===o).length;return[0,25,50,100,200][n]}
+  if(t.t==='util'){const n=TL.filter(x=>x.t==='util'&&M.own[x.i]===o).length;return(dice||7)*(n===2?10:4)}return 0}
+function buildable(pi){return TL.filter(t=>t.t==='prop'&&M.own[t.i]===pi&&groupOwned(t.g,pi)&&(M.houses[t.i]||0)<3&&M.ps[pi].cash>=t.hc)}
+function m3Turn(){if(!M||M.phase==='over')return;const p=curP();M.phase='roll';m3Players();focusOn(p.pos);
+  if(p.skip){p.skip=0;m3Msg(`${p.name} מפסיד/ה את התור (תיקו)`);m3Btns([['end','המשך']]);if(!p.human)setTimeout(()=>m3Act('end'),1200);return}
+  if(p.study){m3Msg(`${p.name} בבית המדרש – ענו נכון כדי לצאת`);m3Btns([['studyq','שאלה ליציאה']]);if(!p.human)setTimeout(()=>m3Act('studyq'),900);return}
+  m3Msg(`תור של ${p.name}`);m3Btns([['roll',p.human?'גלגלו את הקוביות':'גמלא מגלגל…',0,!p.human]]);if(!p.human)setTimeout(()=>m3Act('roll'),900)}
+$('#m3btn').addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(b&&M&&curP().human)m3Act(b.dataset.a)});
+async function m3Act(a){if(!M||M.busy||M.phase==='over'||M.phase==='next')return;const p=curP();if(a!=='build')m3Btns([]);
+  if(a==='roll'){M.busy=true;m3Btns([]);const v=await rollDice();if(!M)return;const n=v[0]+v[1];M.dice=n;m3Msg(`${p.name}: ${v[0]} + ${v[1]} = ${n}`);await wait(350);await walk(p,n);if(!M)return;M.busy=false;focusOn(p.pos);m3Land();return}
+  if(a==='studyq'){m3Quiz(p,'יציאה מבית המדרש',ok=>{if(ok){p.study=0;m3Msg(`${p.name} יצא/ה מבית המדרש!`);m3Btns([['roll','גלגלו את הקוביות',0,!p.human]]);if(!p.human)setTimeout(()=>m3Act('roll'),900)}
+      else{p.study++;if(p.study>3){p.cash-=50;p.study=0;m3Msg(`${p.name} שילם/ה 50 זוז ויצא/ה`)}else m3Msg(`${p.name} נשאר/ת בבית המדרש`);m3After()}});return}
+  if(a==='buy'){const t=TL[p.pos];m3Quiz(p,`קניית ${t.n} ב־${t.price} זוז`,ok=>{if(ok){p.cash-=t.price;M.own[p.pos]=M.cur;setMark(p.pos);tone([523,784]);m3Msg(`${p.name} קנה/תה את ${t.n}!`)}else m3Msg('תשובה שגויה – הקנייה לא יצאה לפועל');m3After()});return}
+  if(a==='pass'){m3After();return}
+  if(a==='build'){m3BuildList();return}
+  if(a==='end'){m3Next();return}}
+function m3Land(){if(!M||M.phase==='over')return;const p=curP(),t=TL[p.pos];M.phase='land';m3Players();
+  if(['prop','riv','util'].includes(t.t)){const o=ownerOf(p.pos);
+    if(!o){if(p.cash>=t.price){m3Card(p.pos,true);if(!p.human)setTimeout(()=>{$('#m3q').classList.remove('on');(p.cash-t.price>=120)?m3Act('buy'):m3Act('pass')},1400)}else{m3Msg(`אין מספיק זוזים לקנות את ${t.n}`);m3After()}return}
+    if(o===p){m3Msg(`${t.n} שלך`);m3After();return}
+    if(o.study){m3Msg(`${o.name} בבית המדרש – לא גובים שכירות`);m3After();return}
+    const rent=rentOf(p.pos,M.dice);m3Msg(`${t.n} של ${o.name}: שכירות ${zz(rent)}`);
+    m3Quiz(p,`שכירות ${zz(rent)} ל${o.name} – תשובה נכונה = חצי הנחה`,ok=>{const pay=ok?Math.ceil(rent/2):rent;p.cash-=pay;o.cash+=pay;m3Msg(`${p.name} שילם/ה ${zz(pay)} ל${o.name}${ok?' (עם הנחה)':''}`);m3After()});return}
+  if(t.t==='tax'){p.cash-=t.amt;m3Msg(`${t.n}: ${p.name} שילם/ה ${zz(t.amt)}`);tone([300,220],'square');m3After();return}
+  if(t.t==='q'){m3Quiz(p,'בעיא: תשובה נכונה = 100 זוז',ok=>{if(ok){p.cash+=100;m3Msg(`${p.name} קיבל/ה 100 זוז`)}else m3Msg('לא הפעם');m3After()});return}
+  if(t.t==='luck'){m3Luck(p);return}
+  if(t.t==='gostudy'){m3Msg(`${p.name} נשלח/ה לבית המדרש!`);p.study=1;jump(p,10).then(()=>{focusOn(10);m3After()});return}
+  m3Msg(t.t==='go'?'בָּבָא – נקודת היציאה':t.t==='study'?'ביקור בבית המדרש':'שבתא – מנוחה');m3After()}
+function m3Luck(p){const c=M.luck[M.li++%M.luck.length];
+  $('#m3qi').innerHTML=`<div class="lcard"><div class="lhd">מזלא</div><div class="ar" style="font-size:30px;margin:10px 0 2px">${esc(S.niq?c.a:STRIP(c.a))}</div><div class="lmean">${esc(c.h)}</div><div class="leff">${esc(c.e)}</div></div><button class="big" id="lOk" style="margin-top:14px">המשך</button>`;
+  $('#m3q').classList.add('on');tone([660,990]);
+  const go=async()=>{if(!M||M.phase==='over'||c.used)return;c.used=1;setTimeout(()=>{c.used=0},50);$('#m3q').classList.remove('on');if(c.f)c.f(p,M);m3Players();
+    if(c.mv!==undefined){const steps=(40-p.pos)%40;await walk(p,steps);if(!M)return;m3After();return}
+    if(c.step){await walk(p,c.step);if(!M)return;m3Land();return}m3Msg(c.e);m3After()};
+  $('#lOk').onclick=go;if(!p.human)setTimeout(()=>{if($('#m3q').classList.contains('on'))go()},1800)}
+function m3After(){if(!M||M.phase==='over')return;const p=curP();M.phase='after';m3Players();const bl=buildable(M.cur);
+  if(!p.human){if(bl.length&&p.cash-bl[0].hc>=200){m3Build(bl[0].i,()=>m3Next())}else setTimeout(()=>m3Next(),900);return}
+  m3Btns([['end','סיום תור'],...(bl.length?[['build','בניית בית מדרש',1]]:[])])}
+function m3BuildList(){const bl=buildable(M.cur);if(!bl.length)return;
+  $('#m3qi').innerHTML=`<div class="qh">איפה לבנות בית מדרש?</div><p class="lead" style="margin:0 0 10px">כל בנייה דורשת תשובה נכונה. בית מדרש מעלה את השכירות.</p><div class="blist">${bl.map(t=>`<button class="opt" data-b3="${t.i}"><b style="color:${GRP[t.g].c}">${esc(t.n)}</b><small>${M.houses[t.i]||0}/3 · עלות ${zz(t.hc)}</small></button>`).join('')}</div><button class="big alt" id="bCancel" style="margin-top:12px">ביטול</button>`;
+  $('#m3q').classList.add('on');$('#bCancel').onclick=()=>$('#m3q').classList.remove('on')}
+function m3Build(i,cb){const p=curP(),t=TL[i];$('#m3q').classList.remove('on');m3Quiz(p,`בניית בית מדרש ב${t.n} (${zz(t.hc)})`,ok=>{if(ok){p.cash-=t.hc;M.houses[i]=(M.houses[i]||0)+1;setHouses(i);tone([523,659,784]);m3Msg(`נבנה בית מדרש ב${t.n}!`)}else m3Msg('תשובה שגויה – הבנייה נדחתה');m3Players();if(cb)cb();else m3After()})}
+function m3TileAt(x,z){const u=(x+BU/2)/BU*BW,v=(z+BU/2)/BU*BW,W=BW,C=CC,T=CT;let i=null;
+  if(v>W-C)i=u>W-C?0:u<C?10:1+Math.floor((W-C-u)/T);else if(v<C)i=u<C?20:u>W-C?30:21+Math.floor((u-C)/T);else if(u<C)i=11+Math.floor((W-C-v)/T);else if(u>W-C)i=31+Math.floor((v-C)/T);
+  if(i===null||!M||$('#m3q').classList.contains('on'))return;m3Card(i,false)}
+function m3Card(i,offer){const t=TL[i],o=ownerOf(i),p=curP();if(!['prop','riv','util'].includes(t.t)){const d={go:'בכל מעבר בבָּבָא מקבלים 200 זוז.',study:'מי שנשלח לכאן יוצא רק בתשובה נכונה (או ב־50 זוז אחרי 3 ניסיונות).',rest:'משבצת מנוחה.',gostudy:'נוחתים כאן – הולכים ישר לבית המדרש.',tax:'משלמים מכס לאוצר.',q:'שאלה בארמית: תשובה נכונה מזכה ב־100 זוז.',luck:'קלף מזל עם מימרה מן התלמוד.'}[t.t];
+    $('#m3qi').innerHTML=`<div class="pcard3"><div class="pch" style="background:#5b4422">${esc(t.n)}</div><p>${esc(d)}${t.amt?' '+zz(t.amt)+'.':''}</p></div><button class="big alt" id="cClose" style="margin-top:12px">סגירה</button>`;$('#m3q').classList.add('on');$('#cClose').onclick=()=>$('#m3q').classList.remove('on');return}
+  const col=t.t==='prop'?GRP[t.g].c:t.t==='riv'?'#1f4fa3':'#6b4f24';
+  const rows=t.t==='prop'?[['שכירות',t.rent[0]],['כל הקבוצה',t.rent[1]],['בית מדרש 1',t.rent[2]],['בית מדרש 2',t.rent[3]],['בית מדרש 3',t.rent[4]]].map(([a,b])=>`<tr><td>${a}</td><td>${zz(b)}</td></tr>`).join('')+`<tr><td>עלות בית מדרש</td><td>${zz(t.hc)}</td></tr>`
+    :t.t==='riv'?[[1,25],[2,50],[3,100],[4,200]].map(([a,b])=>`<tr><td>${a===1?'נתיב אחד':a+' נתיבים'}</td><td>${zz(b)}</td></tr>`).join(''):`<tr><td>אחד</td><td>4 × הקוביות</td></tr><tr><td>שניים</td><td>10 × הקוביות</td></tr>`;
+  $('#m3qi').innerHTML=`<div class="pcard3"><div class="pch" style="background:${col}">${esc(t.n)}<small>${t.t==='prop'?esc(GRP[t.g].n):t.t==='riv'?'דרכים ונהרות':'מלאכות'}</small></div>
+    <table>${rows}</table><p>${o?`בעלים: <b>${esc(o.name)}</b>${M.houses[i]?' · '+M.houses[i]+' בתי מדרש':''}`:`מחיר: <b>${zz(t.price)}</b> · עדיין אין בעלים`}</p></div>
+    ${offer?`<div class="row2"><button class="big" id="cBuy">קנייה – ענו נכון</button><button class="big alt" id="cPass">וויתור</button></div>`:`<button class="big alt" id="cClose" style="margin-top:12px">סגירה</button>`}`;
+  $('#m3q').classList.add('on');
+  if(offer){$('#cBuy').onclick=()=>{$('#m3q').classList.remove('on');m3Act('buy')};$('#cPass').onclick=()=>{$('#m3q').classList.remove('on');m3Act('pass')};if(!p.human){$('#cBuy').disabled=$('#cPass').disabled=true}}
+  else $('#cClose').onclick=()=>$('#m3q').classList.remove('on')}
+$('#m3qi').addEventListener('click',e=>{const b=e.target.closest('[data-b3]');if(b&&M&&curP().human)m3Build(+b.dataset.b3)});
+function liquidate(p){const mine=Object.keys(M.own).map(Number).filter(i=>M.ps[M.own[i]]===p).sort((a,b)=>(TL[a].price||0)-(TL[b].price||0));
+  for(const i of mine){while(p.cash<0&&(M.houses[i]||0)>0){M.houses[i]--;p.cash+=Math.floor(TL[i].hc/2);setHouses(i)}}
+  for(const i of mine){if(p.cash>=0)break;p.cash+=Math.floor(TL[i].price/2);delete M.own[i];delete M.houses[i];setMark(i);setHouses(i)}}
+function m3Next(){if(!M||M.phase==='over'||M.phase==='next')return;M.phase='next';m3Btns([]);$('#m3q').classList.remove('on');const p=curP();
+  if(p.cash<0){liquidate(p);if(p.cash<0){p.out=true;placeTokens();m3Msg(`${p.name} פשט/ה רגל!`);tone([200,150],'square')}else m3Msg(`${p.name} מכר/ה נכסים כדי לשלם`)}
+  const alive=M.ps.filter(x=>!x.out);if(alive.length<=1){m3Over();return}
+  let n=M.cur;do{n=(n+1)%M.ps.length;if(n===0)M.round++}while(M.ps[n].out);M.cur=n;
+  if(M.len&&M.round>M.len){m3Over();return}setTimeout(m3Turn,500)}
+function m3Over(){M.phase='over';m3Players();m3Btns([]);const rank=M.ps.slice().sort((a,b)=>(a.out-b.out)||worth(b)-worth(a));const w=rank[0];
+  tone([523,659,784,1046]);confetti();const humans=M.ps.some(x=>x.human);if(humans)addXP(M.D.xp);
+  $('#m3qi').innerHTML=`<div class="win">${camelMini()}<h2>${esc(w.name)} – הסוחר/ת הגדול/ה של בבל!</h2>
+    <div class="fs">${rank.map((x,i)=>`<div><b>${i+1}</b>${esc(x.name)}<br><small>${x.out?'פשט/ה רגל':'שווי '+zz(worth(x))}</small><br><small>${x.ok} תשובות נכונות</small></div>`).join('')}</div>
+    ${humans?`<p>+${M.D.xp} נקודות</p>`:''}<button class="big" id="oAgain">משחק חוזר</button><button class="big alt" id="oHome" style="margin-top:12px">חזרה למסלול</button></div>`;
+  $('#m3q').classList.add('on');$('#oAgain').onclick=()=>{$('#m3q').classList.remove('on');m3Start()};$('#oHome').onclick=m3Close}
+
+/* ---- quiz (shared by every square) ---- */
+function m3Quiz(p,stake,cb){const D=M.D;if(M.di>=M.deck.length){M.deck=shuffle(M.deck);M.di=0}const it=M.deck[M.di++],syr=TRACKS[it.t].syr,multi=it.a.includes(' ');
+  let ty;if(multi&&Math.random()<D.build)ty='build';else if(!it.L&&Math.random()<D.type)ty='type';else ty=D.opts>4?(Math.random()<.65?'h2a':'a2h'):(Math.random()<.5?'a2h':'h2a');
+  const heb=`${kids()&&it.e?'<span class="pe">'+it.e+'</span>':''}<div class="pcard"><span class="hb">${esc(it.h)}</span></div>`;const q={it,p,ty,done:false,cb};let body='';
+  if(ty==='a2h'||ty==='h2a'){q.opts=pickOpts(it,D.opts);const ob=o=>ty==='a2h'?(o.L?'<span class="ar" style="font-size:26px">'+esc(o.h)+'</span>':hb(o,1)):(syr?(o.L?'<span class="sy">'+esc(toSy(o.a))+'</span>':wordHTML(o.a,o.t)):ar(o));
+    body=`<div class="qh">${ty==='a2h'?(it.L?'איזו אות עברית זו?':'מה פירוש המילה?'):(it.L?'איפה האות הזו בכתב הסורי?':'איך אומרים בארמית?')}</div><div class="prompt">${ty==='a2h'?`<div class="pcard">${ar(it,{tr:!it.L&&kids()})}</div>`:heb}</div><div class="opts" id="m3o">${q.opts.map((o,i)=>`<button class="opt" data-m="${i}">${ob(o)}</button>`).join('')}</div>`}
+  else if(ty==='type')body=`<div class="qh">הקלידו בארמית</div><div class="prompt">${heb}</div><input id="m3t" dir="rtl" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="${syr?'המילה הסורית – באותיות עבריות':'באותיות עבריות, בלי ניקוד'}" class="tin"><button class="big" id="m3k" style="margin-top:12px">בדיקה</button>`;
+  else{const words=it.a.split(' '),tgt=new Set(words.map(NORM)),extra=[];for(const x of poolFor(it)){for(const w of x.a.split(' ')){const n=NORM(w);if(!tgt.has(n)&&!extra.some(e=>NORM(e)===n))extra.push(w)}if(extra.length>=10)break}
+    q.words=words;q.tiles=shuffle(words.concat(shuffle(extra).slice(0,D.opts>4?4:2)).map((w,i)=>({w,id:i})));q.built=[];body=`<div class="qh">הרכיבו בארמית</div><div class="prompt">${heb}</div><div class="ans" id="m3a"></div><div class="bank" id="m3b"></div><button class="big" id="m3k" style="margin-top:12px" disabled>בדיקה</button>`}
+  $('#m3qi').innerHTML=`<div class="qwho"><span class="dot" style="background:${p.col}">${esc(p.mark)}</span>${esc(p.name)} <small>${esc(stake)}</small></div>${D.time&&p.human?'<div class="qtime"><i id="m3ti"></i></div>':''}${body}<div class="qres" id="m3r"></div><button class="big" id="m3c" style="display:none">המשך</button>`;
+  M.q=q;if(q.tiles)m3Tiles();$('#m3q').classList.add('on');const inp=$('#m3t');if(inp&&p.human&&matchMedia('(hover:hover)').matches)inp.focus();
+  if(M.tmr){clearInterval(M.tmr);M.tmr=null}
+  if(D.time&&p.human){const t0=Date.now(),bar=$('#m3ti');M.tmr=setInterval(()=>{if(!M||M.q!==q||q.done){clearInterval(M&&M.tmr);return}const left=1-(Date.now()-t0)/(D.time*1000);bar.style.width=Math.max(0,left*100)+'%';bar.classList.toggle('low',left<.3);if(left<=0){clearInterval(M.tmr);M.tmr=null;m3Ans(false,-1,'נגמר הזמן! ')}},100)}
+  if(!p.human)setTimeout(()=>{if(!M||M.q!==q||q.done)return;const right=Math.random()<D.bot;
+    if(q.opts){let i=q.opts.indexOf(it);if(!right){const w=q.opts.map((o,j)=>j).filter(j=>j!==i);i=w[Math.floor(Math.random()*w.length)]}m3Ans(right,i)}
+    else if(ty==='type'){$('#m3t').value=right?STRIP(it.a):STRIP(M.deck[(M.di)%M.deck.length].a);m3Ans(right,-1)}
+    else{const used=new Set();q.built=right?q.words.map(w=>{const t=q.tiles.find(x=>x.w===w&&!used.has(x.id));used.add(t.id);return t.id}):q.tiles.slice(0,q.words.length).map(t=>t.id);m3Tiles();m3Ans(right,-1)}},1500)}
+function m3Tiles(){const q=M.q,t=q.it.t;$('#m3a').innerHTML=q.built.map(id=>`<button class="tile" data-mb="${id}">${wordHTML(q.tiles.find(x=>x.id===id).w,t)}</button>`).join('');
+  $('#m3b').innerHTML=q.tiles.map(x=>`<button class="tile${q.built.includes(x.id)?' used':''}" data-mk="${x.id}">${wordHTML(x.w,t)}</button>`).join('');const k=$('#m3k');if(k)k.disabled=!q.built.length||q.done}
+function m3Check(){const q=M.q;if(!q||q.done)return;const it=q.it;let ok;
+  if(q.ty==='type'){const v=TN($('#m3t').value),a=TN(it.a);if(!v)return;ok=v===a||(a.length>=5&&lev(v,a)<=1)}else ok=NORM(q.built.map(id=>q.tiles.find(x=>x.id===id).w).join(' '))===NORM(it.a);m3Ans(ok,-1)}
+function m3Ans(ok,i,pre){const q=M.q;if(!q||q.done)return;q.done=true;if(M.tmr){clearInterval(M.tmr);M.tmr=null}
+  if(q.opts)document.querySelectorAll('#m3o [data-m]').forEach(b=>{const o=q.opts[+b.dataset.m];if(o===q.it)b.classList.add('good');else if(+b.dataset.m===i)b.classList.add('wrongp')});
+  const ip=$('#m3t');if(ip)ip.disabled=true;const k=$('#m3k');if(k)k.style.display='none';const p=q.p,it=q.it;if(ok)p.ok++;tone(ok?[660,880]:[220,170],ok?'triangle':'square');
+  const ans=TRACKS[it.t].syr?(it.L?esc(toSy(it.a))+' = '+esc(it.h):esc(toSy(it.a))+' ('+esc(it.a)+') = '+esc(it.h)):ar(it)+' = '+esc(it.h);
+  $('#m3r').className='qres '+(ok?'ok':'bad');$('#m3r').innerHTML=(pre||'')+(ok?(p.human?'נכון!':'גמלא צדק!'):(p.human?'לא נכון.':'גמלא טעה!'))+`<small>${ans}${!kids()&&it.n?' · '+esc(it.n):''}</small>`;
+  const c=$('#m3c');c.style.display='';const fin=()=>{if(q.fin||!M||M.phase==='over')return;q.fin=1;$('#m3q').classList.remove('on');M.q=null;q.cb(ok)};c.onclick=fin;if(!p.human)setTimeout(fin,1700)}
+$('#m3qi').addEventListener('click',e=>{if(!M||!M.q||!M.q.p.human||M.q.done)return;const q=M.q;const b=e.target.closest('[data-m]');if(b){m3Ans(q.opts[+b.dataset.m]===q.it,+b.dataset.m);return}
+  if(e.target.closest('#m3k')){m3Check();return}const k=e.target.closest('[data-mk]');if(k){const id=+k.dataset.mk;if(!q.built.includes(id)){q.built.push(id);m3Tiles()}return}
+  const r=e.target.closest('[data-mb]');if(r){q.built=q.built.filter(x=>x!==+r.dataset.mb);m3Tiles()}});
+$('#m3qi').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.id==='m3t'){e.preventDefault();m3Check()}});
+/* ---------- 3D TERRITORY GAME: מלכי רבנן ---------- */
+const RREG=[{n:'הגליל',b:3,lx:-1.3,ly:8.6},{n:'יהודה',b:3,lx:-1.4,ly:1.2},{n:'ארם וסוריא',b:2,lx:8.2,ly:12.3},{n:'בבל',b:4,lx:14.4,ly:2.3}];
+const RTER=[['עכו',0,1.0,7.0],['ציפורי',0,2.5,7.3],['טבריה',0,3.8,6.6],['בית שערים',0,2.3,5.8],['קיסרין',0,0.9,5.2],
+ ['לוד',1,1.4,3.6],['יבנה',1,0.3,2.6],['ירושלים',1,2.6,2.7],['חברון',1,2.3,1.0],['יריחו',1,3.9,3.3],
+ ['דמשק',2,5.4,7.4],['ארם צובה',2,6.8,9.6],['אורהי',2,9.2,10.4],['נציבין',2,11.8,9.6],['תדמור',2,9.0,7.6],
+ ['נהרדעא',3,11.6,6.8],['פומבדיתא',3,13.0,7.6],['מחוזא',3,14.3,6.5],['סורא',3,12.3,5.2],['מתא מחסיא',3,13.7,4.6],['נרש',3,15.1,5.1]];
+const RDES=[[6.0,4.6],[8.0,5.0],[10.0,4.6],[11.0,3.4],[6.8,3.0]];
+const KD={1:{name:'קל',opts:4,time:0,type:0,build:0,bot:.75,xp:15},2:{name:'קשה',opts:6,time:20,type:.3,build:.6,bot:.85,xp:25},3:{name:'קשה מאוד',opts:6,time:10,type:.55,build:.8,bot:.92,xp:40,all:true}};
+let K=null,RKSU=null,R4=null;
+function rkOpen(){RKSU=RKSU||{n:2,bot:false,diff:S.bdiff||1,len:15,names:(S.bnames||['','','',''])};RKSU.track=S.track;RKSU.lvl=lvl();
+  $('#rk').classList.add('on');document.body.style.overflow='hidden';rkSetup()}
+function rkClose(){if(K&&K.tmr)clearInterval(K.tmr);K=null;if(R4)R4.renderer.setAnimationLoop(null);$('#rk').classList.remove('on');$('#rkq').classList.remove('on');document.body.style.overflow='';renderHome()}
+function rkSetup(){const D=KD[RKSU.diff];$('#rk').classList.add('setup');$('#rksetup').style.display='';$('#rkbar').style.display='none';$('#rkpl').innerHTML='';
+  $('#rksi').innerHTML=`<h2>מלכי רבנן</h2><p class="lead">"מאן מלכי? רבנן" (גיטין סב ע״א). כל שחקן הוא בית מדרש, ותלמידיו פרושים על פני ארץ ישראל, סוריא ובבל. בכל תור מקבלים תלמידים חדשים, מקשים קושיות על אזורים שכנים ומנסים לזכות בהם – וכל קושיא נפתחת בשאלה בארמית: תשובה נכונה נותנת "סברא טובה" ומחזקת את הקובייה. מי שזוכה בכל המפה – או מחזיק בהכי הרבה אזורים בסוף הסיבובים – מנצח.</p>
+  <div class="fld">כמה שחקנים?</div><div class="chips">${[1,2,3,4].map(n=>`<button data-n="${n}" aria-pressed="${RKSU.n===n}">${n}</button>`).join('')}</div>
+  <div class="fld">שמות</div><div class="names">${Array.from({length:RKSU.n},(_,i)=>`<label><span class="dot" style="background:${TCOL[i]}">${i+1}</span><input data-nm="${i}" maxlength="14" value="${esc(RKSU.names[i]||'')}" placeholder="שחקן ${i+1}"></label>`).join('')}</div>
+  ${sw('rkBot',RKSU.bot||RKSU.n===1,'גמלא משחק איתכם','המחשב מתגבר, מקשה ומחזק כמו כולם')}
+  <div class="fld">רמת הקושי</div><div class="chips">${[1,2,3].map(d=>`<button data-d="${d}" aria-pressed="${RKSU.diff===d}">${KD[d].name}</button>`).join('')}</div>
+  <p class="lead" style="margin:8px 0 0">${D.time?D.time+' שניות לשאלה, ':''}${D.opts} תשובות לבחירה${D.type?', הקלדה והרכבת משפטים':''}${D.all?', שאלות מכל הרמות':''}.</p>
+  <div class="fld">אורך המשחק</div><div class="chips">${[[10,'קצר · 10 סיבובים'],[15,'רגיל · 15 סיבובים'],[0,'עד הזכייה בכל המפה']].map(([l,n])=>`<button data-len="${l}" aria-pressed="${RKSU.len===l}">${n}</button>`).join('')}</div>
+  <div class="fld">מסלול</div><div class="chips">${Object.values(TRACKS).map(t=>`<button data-t="${t.key}" aria-pressed="${RKSU.track===t.key}">${esc(t.tab)}</button>`).join('')}</div>
+  ${D.all?'':`<div class="fld">רמת השאלות</div><div class="chips">${[[1,'מתחילים'],[2,'ממשיכים'],[3,'מתקדמים'],[0,'הכול']].map(([g,n])=>`<button data-g="${g}" aria-pressed="${RKSU.lvl===g}">${n}</button>`).join('')}</div>`}
+  <div class="fld">ארצות ובונוסים</div><p class="lead" style="margin:0">${RREG.map(r=>`${r.n} (${RTER.filter(t=>t[1]===RREG.indexOf(r)).length} אזורים) +${r.b}`).join(' · ')}</p>
+  <button class="big" id="rkGo" style="margin-top:22px">פותחים את בית המדרש</button><p class="note" id="rkload"></p>`;
+  if(RKSU.n===1)RKSU.bot=true}
+$('#rksi').addEventListener('input',e=>{const i=e.target.dataset&&e.target.dataset.nm;if(i!==undefined)RKSU.names[+i]=e.target.value});
+$('#rksi').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.n){RKSU.n=+b.dataset.n;rkSetup();return}if(b.id==='rkBot'){RKSU.bot=!(RKSU.bot||RKSU.n===1);rkSetup();return}
+  if(b.dataset.d){RKSU.diff=+b.dataset.d;rkSetup();return}if(b.dataset.len!==undefined){RKSU.len=+b.dataset.len;rkSetup();return}
+  if(b.dataset.t){RKSU.track=b.dataset.t;rkSetup();return}if(b.dataset.g!==undefined){RKSU.lvl=+b.dataset.g;rkSetup();return}
+  if(b.id==='rkGo'){b.disabled=true;$('#rkload').textContent='טוען את המפה בתלת־ממד…';
+    loadThree().then(()=>document.fonts?Promise.race([document.fonts.load("900 40px 'Frank Ruhl Libre'"),wait(2500)]).catch(()=>{}):0).then(()=>{try{rkStart()}catch(err){$('#rkload').textContent='המפה בתלת־ממד לא נפתחה במכשיר הזה (אין תמיכה ב־WebGL).';b.disabled=false}})
+      .catch(()=>{$('#rkload').textContent='לא הצלחנו לטעון את מנוע התלת־ממד. בדקו את החיבור לאינטרנט ונסו שוב.';b.disabled=false})}});
+
+/* ---- map ---- */
+const HS=.5,HW=Math.sqrt(3)*HS,HV=1.5*HS,MAPC={x:7.8,y:5.6};
+function buildMap(){const cells=[],seeds=RTER.map(t=>({x:t[2],y:t[3]})),R=1.75;
+  for(let j=-2;j<=17;j++)for(let i=-3;i<=21;i++){const x=i*HW+(j&1?HW/2:0),y=j*HV;let best=-1,bd=1e9,des=false;
+    seeds.forEach((s,k)=>{const d=Math.hypot(s.x-x,s.y-y);if(d<bd){bd=d;best=k}});
+    let dd=1e9;RDES.forEach(s=>{dd=Math.min(dd,Math.hypot(s[0]-x,s[1]-y))});
+    if(dd<bd&&dd<1.6){cells.push({x,y,t:-1,v:Math.random()});continue}
+    if(bd<=R)cells.push({x,y,t:best,v:Math.random()})}
+  cells.forEach((c,i)=>{c.nb=[];cells.forEach((d,j)=>{if(i!==j&&Math.hypot(c.x-d.x,c.y-d.y)<HW*1.05)c.nb.push(j)})});
+  const ter=RTER.map((t,k)=>({id:k,name:t[0],reg:t[1],owner:-1,a:0,cells:[],adj:new Set()}));
+  cells.forEach((c,i)=>{if(c.t<0)return;ter[c.t].cells.push(i);c.border=c.nb.some(j=>cells[j].t!==c.t);c.nb.forEach(j=>{const o=cells[j].t;if(o>=0&&o!==c.t)ter[c.t].adj.add(o)})});
+  ter.forEach(t=>{t.adj=[...t.adj];let sx=0,sy=0;t.cells.forEach(i=>{sx+=cells[i].x;sy+=cells[i].y});t.cx=sx/t.cells.length;t.cy=sy/t.cells.length});
+  return{cells,ter}}
+const w3=(x,y)=>[x-MAPC.x,-(y-MAPC.y)];
+function labelTex(t){const cv=t.cv||(t.cv=document.createElement('canvas'));cv.width=320;cv.height=200;const c=cv.getContext('2d');c.clearRect(0,0,320,200);
+  c.direction='rtl';c.textAlign='center';c.textBaseline='middle';c.font="900 46px 'Frank Ruhl Libre',serif";c.lineWidth=9;c.strokeStyle='rgba(255,250,240,.95)';c.strokeText(t.name,160,48);c.fillStyle='#22170c';c.fillText(t.name,160,48);
+  const col=t.owner>=0?K.ps[t.owner].col:'#888';c.beginPath();c.arc(160,140,50,0,7);c.fillStyle='#fff';c.fill();c.beginPath();c.arc(160,140,43,0,7);c.fillStyle=col;c.fill();
+  c.fillStyle='#fff';c.font="800 50px Rubik,sans-serif";c.fillText(String(t.a),160,143);
+  if(t.tex)t.tex.needsUpdate=true;return cv}
+function makeR4(){const T=window.THREE,stage=$('#rkstage');const renderer=new T.WebGLRenderer({antialias:true});renderer.setPixelRatio(Math.min(2,window.devicePixelRatio||1));
+  renderer.shadowMap.enabled=true;renderer.shadowMap.type=T.PCFSoftShadowMap;renderer.outputEncoding=T.sRGBEncoding;stage.appendChild(renderer.domElement);
+  const scene=new T.Scene();scene.background=new T.Color('#0d2b3e');scene.fog=new T.Fog('#0d2b3e',40,95);const camera=new T.PerspectiveCamera(40,1,.1,200);
+  scene.add(new T.HemisphereLight('#fff6e6','#1b3a4a',.55));const sun=new T.DirectionalLight('#ffeccc',.85);sun.position.set(-8,16,10);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);
+  const sc=sun.shadow.camera;sc.left=-12;sc.right=12;sc.top=10;sc.bottom=-10;sc.near=1;sc.far=50;sun.shadow.bias=-.0006;scene.add(sun);
+  const sea=new T.Mesh(new T.PlaneGeometry(120,120),new T.MeshStandardMaterial({color:'#1e5a7a',roughness:.35,metalness:.15}));sea.rotation.x=-Math.PI/2;sea.receiveShadow=true;scene.add(sea);
+  const R={T,renderer,scene,camera,anim:[],cam:{th:0,ph:.78,r:20,tx:0,tz:.6}};
+  const ray=new T.Raycaster(),v2=new T.Vector2();const pts=new Map();let moved=0,pinch0=0,r0=0;const el=renderer.domElement;el.style.touchAction='none';
+  el.addEventListener('pointerdown',e=>{el.setPointerCapture(e.pointerId);pts.set(e.pointerId,{x:e.clientX,y:e.clientY});moved=0;if(pts.size===2){const a=[...pts.values()];pinch0=Math.hypot(a[0].x-a[1].x,a[0].y-a[1].y);r0=R.cam.r}});
+  el.addEventListener('pointermove',e=>{const p=pts.get(e.pointerId);if(!p)return;const dx=e.clientX-p.x,dy=e.clientY-p.y;p.x=e.clientX;p.y=e.clientY;moved+=Math.abs(dx)+Math.abs(dy);
+    if(pts.size===1){R.cam.th-=dx*.006;R.cam.ph=Math.min(1.25,Math.max(.25,R.cam.ph-dy*.005))}else if(pts.size===2){const a=[...pts.values()];const d=Math.hypot(a[0].x-a[1].x,a[0].y-a[1].y);if(pinch0)R.cam.r=Math.min(60,Math.max(6,r0*pinch0/d))}});
+  el.addEventListener('pointerup',e=>{const was=pts.size;pts.delete(e.pointerId);if(was===1&&moved<8&&R.inst){const rc=el.getBoundingClientRect();v2.set((e.clientX-rc.left)/rc.width*2-1,-((e.clientY-rc.top)/rc.height)*2+1);ray.setFromCamera(v2,camera);
+    const hit=ray.intersectObject(R.inst)[0];if(hit&&hit.instanceId!==undefined){const c=K.map.cells[hit.instanceId];if(c&&c.t>=0)rkTap(c.t)}}});
+  el.addEventListener('pointercancel',e=>pts.delete(e.pointerId));
+  el.addEventListener('wheel',e=>{e.preventDefault();R.cam.r=Math.min(60,Math.max(6,R.cam.r*(1+Math.sign(e.deltaY)*.08)))},{passive:false});
+  const resize=()=>{const w=stage.clientWidth,h=stage.clientHeight;if(!w||!h)return;renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();
+    const fh=2*Math.atan(Math.tan(20*Math.PI/180)*camera.aspect),port=camera.aspect<.9;R.port=port;R.fitR=(port?6.8:9.2)/Math.tan(fh/2)+(port?0:2);R.cam.ph=port?.5:.78;R.cam.th=port?-Math.PI/2:0;R.cam.r=Math.min(60,R.fitR)};
+  R.resize=resize;new ResizeObserver(resize).observe(stage);
+  R.tick=now=>{const c=R.cam;camera.position.set(c.tx+c.r*Math.sin(c.ph)*Math.sin(c.th),c.r*Math.cos(c.ph),c.tz+c.r*Math.sin(c.ph)*Math.cos(c.th));camera.lookAt(c.tx,0,c.tz);R.anim=R.anim.filter(a=>a(now)!==false);renderer.render(scene,camera)};
+  return R}
+function rkScene(){const T=R4.T,map=K.map;if(R4.group)R4.scene.remove(R4.group);const g=new T.Group();R4.group=g;R4.scene.add(g);
+  const geo=new T.CylinderGeometry(HS*.985,HS*.985,1,6);const mat=new T.MeshStandardMaterial({roughness:.62,metalness:.05});
+  const inst=new T.InstancedMesh(geo,mat,map.cells.length);inst.castShadow=true;inst.receiveShadow=true;const m=new T.Matrix4(),col=new T.Color();
+  map.cells.forEach((c,i)=>{const [x,z]=w3(c.x,c.y);const h=c.t<0?.1+c.v*.04:(c.border?.22:.34)+c.v*.06;c.h=h;m.makeScale(1,h,1);m.setPosition(x,h/2,z);inst.setMatrixAt(i,m);
+    inst.setColorAt(i,col.set(c.t<0?'#c4a46a':'#999').offsetHSL(0,0,(c.v-.5)*.06))});
+  g.add(inst);R4.inst=inst;
+  K.ter.forEach(t=>{const tex=new T.CanvasTexture(labelTex(t));tex.encoding=T.sRGBEncoding;t.tex=tex;const sp=new T.Sprite(new T.SpriteMaterial({map:tex,depthTest:false}));
+    const [x,z]=w3(t.cx,t.cy);const ks=R4.port?1.55:1;sp.position.set(x,1.05,z);sp.scale.set(1.9*ks,1.19*ks,1);sp.renderOrder=5;g.add(sp);t.sp=sp});
+  RREG.forEach((r,k)=>{const ts=K.ter.filter(t=>t.reg===k);let sx=0,sy=0,maxy=-1e9;ts.forEach(t=>{sx+=t.cx;sy+=t.cy;maxy=Math.max(maxy,t.cy)});
+    const cv=document.createElement('canvas');cv.width=512;cv.height=96;const c=cv.getContext('2d');c.direction='rtl';c.textAlign='center';c.textBaseline='middle';c.font="900 64px 'Frank Ruhl Libre',serif";c.fillStyle='rgba(255,246,225,.9)';c.fillText(`${r.n} +${r.b}`,256,50);
+    const tx=new T.CanvasTexture(cv);tx.encoding=T.sRGBEncoding;const sp=new T.Sprite(new T.SpriteMaterial({map:tx,depthTest:false,transparent:true,opacity:.9}));const [x,z]=w3(r.lx,r.ly);sp.position.set(x,.6,z);sp.scale.set(3.4*(R4.port?1.4:1),.64*(R4.port?1.4:1),1);g.add(sp)});
+  rkPaint()}
+function rkPaint(){if(!R4||!R4.inst||!K)return;const col=new R4.T.Color(),base=new R4.T.Color(),hl=new Set(),src=K.sel;
+  if(src!==null&&src!==undefined){const t=K.ter[src];t.adj.forEach(j=>{const o=K.ter[j];if(K.phase==='attack'?o.owner!==t.owner:o.owner===t.owner)hl.add(j)})}
+  K.map.cells.forEach((c,i)=>{if(c.t<0)return;const t=K.ter[c.t];base.set(t.owner>=0?K.ps[t.owner].col:'#999');col.copy(base).offsetHSL(0,.05,(c.v-.5)*.08-(c.border?.09:0));
+    if(c.t===src)col.lerp(new R4.T.Color('#ffffff'),.45);else if(hl.has(c.t))col.lerp(new R4.T.Color('#fff3c4'),.28);R4.inst.setColorAt(i,col)});
+  R4.inst.instanceColor.needsUpdate=true;K.ter.forEach(t=>{labelTex(t)})}
+
+/* ---- game ---- */
+function rkStart(){const D=KD[RKSU.diff],tr=TRACKS[RKSU.track];S.bnames=RKSU.names.slice(0,4);S.bdiff=RKSU.diff;save();if(!R4)R4=makeR4();
+  const items=tr.units.filter(u=>D.all||!RKSU.lvl||u.g===RKSU.lvl).flatMap(u=>u.it);
+  const ps=Array.from({length:RKSU.n},(_,i)=>({name:(RKSU.names[i]||'').trim()||('שחקן '+(i+1)),col:TCOL[i],mark:String(i+1),human:true}));if(RKSU.bot)ps.push({name:'גמלא',col:'#c9a227',mark:'ג',human:false});
+  ps.forEach(p=>Object.assign(p,{out:false,ok:0,bonus:0}));const map=buildMap();
+  K={ps,ter:map.ter,map,cur:0,round:1,len:RKSU.len,D,track:RKSU.track,deck:shuffle(items.slice()),di:0,phase:'reinf',sel:null,toPlace:0,bq:false,won:false};
+  const order=shuffle(K.ter.map(t=>t.id));order.forEach((id,k)=>{const t=K.ter[id];t.owner=k%ps.length;t.a=1});
+  const start={1:20,2:20,3:16,4:13,5:11}[ps.length]||12;ps.forEach((p,i)=>{let left=start-K.ter.filter(t=>t.owner===i).length;const mine=K.ter.filter(t=>t.owner===i);while(left-->0)mine[Math.floor(Math.random()*mine.length)].a++});
+  $('#rk').classList.remove('setup');$('#rksetup').style.display='none';$('#rkbar').style.display='';document.body.dataset.t=K.track;
+  R4.resize();rkScene();R4.renderer.setAnimationLoop(R4.tick);rkTurn()}
+const kp=()=>K.ps[K.cur];
+function owned(i){return K.ter.filter(t=>t.owner===i)}
+function reinfCount(i){let n=Math.max(3,Math.floor(owned(i).length/3));RREG.forEach((r,k)=>{if(K.ter.filter(t=>t.reg===k).every(t=>t.owner===i))n+=r.b});return n+K.ps[i].bonus}
+function rkPlayers(){$('#rkpl').innerHTML=K.ps.map((p,i)=>{const o=owned(i);return`<div class="pl ${i===K.cur&&K.phase!=='over'?'cur':''} ${p.out?'outp':''}"><span class="dot" style="background:${p.col}">${esc(p.mark)}</span>${esc(p.name)} <small>${p.out?'יצא/ה':o.length+' אזורים · '+o.reduce((s,t)=>s+t.a,0)+' תלמידים'}</small></div>`}).join('')+
+  `<div class="pl rnd"><small>${K.len?'סיבוב '+Math.min(K.round,K.len)+' מתוך '+K.len:'סיבוב '+K.round}</small></div>`}
+function rkMsg(t){$('#rkmsg').textContent=t}
+function rkBtns(l){$('#rkbtn').innerHTML=l.map(([id,txt,alt])=>`<button class="big${alt?' alt':''}" data-k="${id}">${txt}</button>`).join('')}
+function rkFocus(i){const t=K.ter[i];const [x,z]=w3(t.cx,t.cy);const c=R4.cam,sx=c.tx,sz=c.tz,ex=x*.35+(R4.port?-.6:0),ez=z*.35+(R4.port?0:.6),t0=performance.now();R4.anim.push(now=>{const k=Math.min(1,(now-t0)/700),e=k*(2-k);c.tx=sx+(ex-sx)*e;c.tz=sz+(ez-sz)*e;if(k>=1)return false})}
+function rkTurn(){if(!K||K.phase==='over')return;const p=kp();K.phase='reinf';K.sel=null;K.bq=false;K.won=false;K.toPlace=reinfCount(K.cur);p.bonus=0;rkPlayers();rkPaint();
+  if(!p.human){rkMsg(`גמלא מקבל ${K.toPlace} תלמידים`);rkBtns([]);setTimeout(rkBot,900);return}rkReinfUI()}
+function rkReinfUI(){const p=kp();rkMsg(`${p.name} – תגבור: נותרו ${K.toPlace} תלמידים. הקישו על אזור שלכם להצבה.`);
+  rkBtns([['auto','חלוקה אוטומטית',1],...(K.bq?[]:[['bq','שאלה לתגבורת: +2']])])}
+function rkAttackUI(){const p=kp();rkMsg(K.sel===null?`${p.name} – קושיות: בחרו אזור שלכם עם 2 תלמידים ומעלה`:`מ${K.ter[K.sel].name}: בחרו אזור שכן של יריב`);rkBtns([['toFort','סיום קושיות']])}
+function rkFortUI(){const p=kp();rkMsg(K.sel===null?`${p.name} – חיזוק: אפשר להעביר תלמידים פעם אחת בין אזורים שכנים שלכם`:`מ${K.ter[K.sel].name}: בחרו אזור שכן שלכם`);rkBtns([['end','סיום תור']])}
+$('#rkbtn').addEventListener('click',e=>{const b=e.target.closest('[data-k]');if(!b||!K||!kp().human||K.busy)return;const a=b.dataset.k;
+  if(a==='auto'){const mine=owned(K.cur);const bord=mine.filter(t=>t.adj.some(j=>K.ter[j].owner!==K.cur));const pool=bord.length?bord:mine;while(K.toPlace>0){pool[Math.floor(Math.random()*pool.length)].a++;K.toPlace--}rkPaint();rkPlayers();rkToAttack();return}
+  if(a==='bq'){K.bq=true;rkBtns([]);rkQuiz(kp(),'שאלה לתגבורת: תשובה נכונה = עוד 2 תלמידים',ok=>{if(ok){K.toPlace+=2;tone([523,784])}rkReinfUI()});return}
+  if(a==='toFort'){K.phase='fort';K.sel=null;rkPaint();rkFortUI();return}
+  if(a==='end'){rkEnd();return}});
+function rkToAttack(){K.phase='attack';K.sel=null;rkPaint();rkAttackUI()}
+function rkTap(i){if(!K||K.busy||$('#rkq').classList.contains('on'))return;const p=kp(),t=K.ter[i];
+  if(!p.human){rkInfo(i);return}
+  if(K.phase==='reinf'){if(t.owner!==K.cur){rkInfo(i);return}t.a++;K.toPlace--;tone([500+K.toPlace*20],'sine');rkPaint();rkPlayers();if(K.toPlace<=0)rkToAttack();else rkReinfUI();return}
+  if(K.phase==='attack'){if(t.owner===K.cur){if(t.a<2){toast('צריך לפחות 2 תלמידים כדי להקשות');return}K.sel=i;rkPaint();rkAttackUI();return}
+    if(K.sel!==null&&K.ter[K.sel].adj.includes(i)){rkBattle(K.sel,i);return}rkInfo(i);return}
+  if(K.phase==='fort'){if(t.owner!==K.cur){rkInfo(i);return}if(K.sel===null||!K.ter[K.sel].adj.includes(i)){if(t.a<2){toast('צריך לפחות 2 תלמידים כדי להעביר');return}K.sel=i;rkPaint();rkFortUI();return}
+    rkMoveSheet(K.sel,i,'חיזוק',n=>{K.ter[K.sel].a-=n;t.a+=n;K.sel=null;rkPaint();rkPlayers();rkEnd()});return}}
+function rkInfo(i){const t=K.ter[i],o=t.owner>=0?K.ps[t.owner]:null;$('#rkqi').innerHTML=`<div class="pcard3"><div class="pch" style="background:${o?o.col:'#777'}">${esc(t.name)}<small>${esc(RREG[t.reg].n)}</small></div><p>${o?'בית המדרש של <b>'+esc(o.name)+'</b>':''} · ${t.a} תלמידים</p><p>שכנים: ${t.adj.map(j=>esc(K.ter[j].name)).join('، ').replace(/،/g,',')}</p></div><button class="big alt" id="iClose" style="margin-top:12px">סגירה</button>`;
+  $('#rkq').classList.add('on');$('#iClose').onclick=()=>$('#rkq').classList.remove('on')}
+function rkMoveSheet(a,b,title,cb,min){const A=K.ter[a],B=K.ter[b],max=A.a-1;min=Math.min(min||1,max);const half=Math.max(min,Math.ceil(max/2));
+  const opts=[...new Set([min,half,max])].sort((x,y)=>x-y);
+  $('#rkqi').innerHTML=`<div class="qh">${esc(title)}: כמה תלמידים להעביר מ${esc(A.name)} ל${esc(B.name)}?</div><div class="row2">${opts.map(n=>`<button class="big${n===max?'':' alt'}" data-mv="${n}">${n===max?'הכול חוץ מאחד ('+n+')':n}</button>`).join('')}</div>${title==='חיזוק'?'<button class="big alt" id="mvCancel" style="margin-top:10px">ביטול</button>':''}`;
+  $('#rkq').classList.add('on');$('#rkqi').querySelectorAll('[data-mv]').forEach(x=>x.onclick=()=>{$('#rkq').classList.remove('on');cb(+x.dataset.mv)});const c=$('#mvCancel');if(c)c.onclick=()=>{$('#rkq').classList.remove('on');K.sel=null;rkPaint();rkFortUI()}}
+function rkBattle(a,b){const A=K.ter[a],B=K.ter[b],p=kp();K.busy=true;
+  rkQuiz(p,`קושיא מ${A.name} על ${B.name} – תשובה נכונה = סברא טובה`,ok=>{K.busy=false;K.bat={a,b,bonus:ok,log:''};rkBatUI()})}
+function rkRound(){const bt=K.bat,A=K.ter[bt.a],B=K.ter[bt.b];const na=Math.min(3,A.a-1),nb=Math.min(2,B.a);
+  const da=Array.from({length:na},()=>1+Math.floor(Math.random()*6)).sort((x,y)=>y-x),db=Array.from({length:nb},()=>1+Math.floor(Math.random()*6)).sort((x,y)=>y-x);
+  if(bt.bonus)da[0]=Math.min(6,da[0]+1);let la=0,lb=0;for(let k=0;k<Math.min(na,nb);k++){if(da[k]>db[k])lb++;else la++}A.a-=la;B.a-=lb;bt.da=da;bt.db=db;bt.la=la;bt.lb=lb;bt.na=na;if(B.a<=0)bt.done=1;return B.a<=0}
+function rkBatUI(){const bt=K.bat,A=K.ter[bt.a],B=K.ter[bt.b],pa=K.ps[A.owner],pb=K.ps[B.owner],p=kp();
+  const dice=(arr,col)=>(arr||[]).map(v=>`<div class="die sm" style="border-color:${col}">${dieHTML(v)}</div>`).join('');
+  $('#rkqi').innerHTML=`<div class="qh">קושיא: ${esc(A.name)} ← ${esc(B.name)}</div>${bt.bonus?'<p class="lead" style="margin:0 0 8px;color:var(--ok);font-weight:700">סברא טובה! +1 לקובייה הגבוהה</p>':''}
+   <div class="bat"><div><span class="bh"><span class="dot" style="background:${pa.col}">${esc(pa.mark)}</span>${esc(A.name)}</span><small>${A.a} תלמידים · מקשה</small><div class="dr">${dice(bt.da,pa.col)}</div></div><div><span class="bh"><span class="dot" style="background:${pb.col}">${esc(pb.mark)}</span>${esc(B.name)}</span><small>${B.a} תלמידים · מתרץ</small><div class="dr">${dice(bt.db,pb.col)}</div></div></div>
+   <p class="qres" id="batr">${bt.da?`${esc(A.name)} איבד ${bt.la} · ${esc(B.name)} איבד ${bt.lb}`:'מגלגלים כדי להכריע'}</p>
+   <div class="row2" id="batb">${bt.done?'<p class="qres ok">זכיתם באזור!</p>':A.a>1?`<button class="big" data-bt="one">סיבוב</button><button class="big alt" data-bt="all">עד הסוף</button>`:''}${bt.done?'':`<button class="big alt" data-bt="stop">${A.a>1?'עצירה':'המשך'}</button>`}</div>`;
+  $('#rkq').classList.add('on');
+  if(!p.human&&!bt.botRun){bt.botRun=1;const step=()=>{if(!K||K.bat!==bt)return;if(A.a<=1||(A.a<=B.a&&bt.da)){rkBatEnd(false);return}const won=rkRound();rkBatUI();tone([300+bt.lb*120],'triangle');if(won){setTimeout(()=>rkConquer(),700);return}setTimeout(step,650)};setTimeout(step,500)}}
+$('#rkqi').addEventListener('click',e=>{const b=e.target.closest('[data-bt]');if(!b||!K||!K.bat||K.bat.done||K.bat.run||!kp().human)return;const bt=K.bat,A=K.ter[bt.a];
+  if(b.dataset.bt==='stop'){rkBatEnd(false);return}
+  if(b.dataset.bt==='one'){if(rkRound()){rkBatUI();setTimeout(rkConquer,600);return}tone([300+bt.lb*120],'triangle');rkBatUI();return}
+  if(b.dataset.bt==='all'){bt.run=1;$('#batb').innerHTML='';const step=()=>{if(!K||K.bat!==bt)return;if(A.a<=1){bt.run=0;rkBatUI();return}if(rkRound()){rkBatUI();setTimeout(rkConquer,600);return}rkBatUI();$('#batb').innerHTML='';setTimeout(step,450)};step()}});
+function rkConquer(){if(!K||!K.bat||K.bat.conq)return;K.bat.conq=1;const bt=K.bat,A=K.ter[bt.a],B=K.ter[bt.b],prev=B.owner;B.owner=A.owner;B.a=0;K.won=true;tone([523,659,784]);
+  const finish=n=>{A.a-=n;B.a+=n;K.bat=null;K.sel=null;rkPaint();rkPlayers();rkMsg(`${kp().name} זכה/תה ב${B.name}!`);
+    if(prev>=0&&!owned(prev).length){K.ps[prev].out=true;rkMsg(`${K.ps[prev].name} יצא/ה מהמשחק`)}
+    if(K.ter.every(t=>t.owner===K.cur)){rkOver();return}if(kp().human)rkAttackUI();else setTimeout(rkBot,700)};
+  if(!kp().human){finish(Math.max(bt.na,A.a-1));$('#rkq').classList.remove('on');return}
+  rkMoveSheet(bt.a,bt.b,`זכיתם ב${B.name}`,finish,bt.na)}
+function rkBatEnd(){K.bat=null;K.sel=null;$('#rkq').classList.remove('on');rkPaint();rkPlayers();if(kp().human)rkAttackUI();else setTimeout(rkBot,500)}
+function rkEnd(){if(!K||K.phase==='over'||K.phase==='next')return;K.phase='next';rkBtns([]);const p=kp();if(K.won)p.bonus=2;
+  let n=K.cur;do{n=(n+1)%K.ps.length;if(n===0)K.round++}while(K.ps[n].out);K.cur=n;if(K.len&&K.round>K.len){rkOver();return}setTimeout(rkTurn,500)}
+function rkOver(){K.phase='over';rkPlayers();rkBtns([]);const rank=K.ps.map((p,i)=>({p,n:owned(i).length,a:owned(i).reduce((s,t)=>s+t.a,0)})).sort((x,y)=>y.n-x.n||y.a-x.a);const w=rank[0].p;
+  tone([523,659,784,1046]);confetti();const humans=K.ps.some(x=>x.human);if(humans)addXP(K.D.xp);
+  $('#rkqi').innerHTML=`<div class="win">${camelMini()}<h2>${esc(w.name)} – מלכי רבנן!</h2><div class="fs">${rank.map((x,i)=>`<div><b>${i+1}</b>${esc(x.p.name)}<br><small>${x.n} אזורים · ${x.a} תלמידים</small><br><small>${x.p.ok} תשובות נכונות</small></div>`).join('')}</div>
+    ${humans?`<p>+${K.D.xp} נקודות</p>`:''}<button class="big" id="kAgain">משחק חוזר</button><button class="big alt" id="kHome" style="margin-top:12px">חזרה למסלול</button></div>`;
+  $('#rkq').classList.add('on');$('#kAgain').onclick=()=>{$('#rkq').classList.remove('on');rkStart()};$('#kHome').onclick=rkClose}
+/* ---- bot ---- */
+function rkBot(){if(!K||K.phase==='over'||kp().human)return;const me=K.cur;
+  if(K.phase==='reinf'){const mine=owned(me);const score=t=>t.adj.reduce((s,j)=>K.ter[j].owner!==me?s+K.ter[j].a:s,0)-t.a;const bord=mine.filter(t=>t.adj.some(j=>K.ter[j].owner!==me)).sort((x,y)=>score(y)-score(x));
+    const tg=bord.slice(0,2);if(!tg.length)tg.push(mine[0]);let k=0;while(K.toPlace>0){tg[k++%tg.length].a++;K.toPlace--}rkPaint();rkPlayers();rkFocus(tg[0].id);K.phase='attack';K.atk=0;setTimeout(rkBot,900);return}
+  if(K.phase==='attack'){let best=null;owned(me).forEach(t=>{if(t.a<3)return;t.adj.forEach(j=>{const o=K.ter[j];if(o.owner!==me&&t.a>=o.a+2){const sc=t.a-o.a;if(!best||sc>best.sc)best={a:t.id,b:j,sc}}})});
+    if(best&&K.atk<6){K.atk++;K.sel=best.a;rkPaint();rkFocus(best.b);rkMsg(`גמלא מקשה מ${K.ter[best.a].name} על ${K.ter[best.b].name}`);setTimeout(()=>{if(K)rkBattle(best.a,best.b)},800);return}
+    K.phase='fort';const inner=owned(me).filter(t=>t.a>1&&t.adj.every(j=>K.ter[j].owner===me)).sort((x,y)=>y.a-x.a)[0];
+    if(inner){const dst=inner.adj.map(j=>K.ter[j]).find(o=>o.adj.some(j=>K.ter[j].owner!==me))||K.ter[inner.adj[0]];const n=inner.a-1;inner.a=1;dst.a+=n;rkMsg(`גמלא מעביר ${n} תלמידים ל${dst.name}`);rkPaint();rkPlayers()}
+    setTimeout(rkEnd,900)}}
+
+function rkQuiz(p,stake,cb){const D=K.D;if(K.di>=K.deck.length){K.deck=shuffle(K.deck);K.di=0}const it=K.deck[K.di++],syr=TRACKS[it.t].syr,multi=it.a.includes(' ');
+  let ty;if(multi&&Math.random()<D.build)ty='build';else if(!it.L&&Math.random()<D.type)ty='type';else ty=D.opts>4?(Math.random()<.65?'h2a':'a2h'):(Math.random()<.5?'a2h':'h2a');
+  const heb=`${kids()&&it.e?'<span class="pe">'+it.e+'</span>':''}<div class="pcard"><span class="hb">${esc(it.h)}</span></div>`;const q={it,p,ty,done:false,cb};let body='';
+  if(ty==='a2h'||ty==='h2a'){q.opts=pickOpts(it,D.opts);const ob=o=>ty==='a2h'?(o.L?'<span class="ar" style="font-size:26px">'+esc(o.h)+'</span>':hb(o,1)):(syr?(o.L?'<span class="sy">'+esc(toSy(o.a))+'</span>':wordHTML(o.a,o.t)):ar(o));
+    body=`<div class="qh">${ty==='a2h'?(it.L?'איזו אות עברית זו?':'מה פירוש המילה?'):(it.L?'איפה האות הזו בכתב הסורי?':'איך אומרים בארמית?')}</div><div class="prompt">${ty==='a2h'?`<div class="pcard">${ar(it,{tr:!it.L&&kids()})}</div>`:heb}</div><div class="opts" id="rko">${q.opts.map((o,i)=>`<button class="opt" data-m="${i}">${ob(o)}</button>`).join('')}</div>`}
+  else if(ty==='type')body=`<div class="qh">הקלידו בארמית</div><div class="prompt">${heb}</div><input id="rkt" dir="rtl" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="${syr?'המילה הסורית – באותיות עבריות':'באותיות עבריות, בלי ניקוד'}" class="tin"><button class="big" id="rkk" style="margin-top:12px">בדיקה</button>`;
+  else{const words=it.a.split(' '),tgt=new Set(words.map(NORM)),extra=[];for(const x of poolFor(it)){for(const w of x.a.split(' ')){const n=NORM(w);if(!tgt.has(n)&&!extra.some(e=>NORM(e)===n))extra.push(w)}if(extra.length>=10)break}
+    q.words=words;q.tiles=shuffle(words.concat(shuffle(extra).slice(0,D.opts>4?4:2)).map((w,i)=>({w,id:i})));q.built=[];body=`<div class="qh">הרכיבו בארמית</div><div class="prompt">${heb}</div><div class="ans" id="rka"></div><div class="bank" id="rkb"></div><button class="big" id="rkk" style="margin-top:12px" disabled>בדיקה</button>`}
+  $('#rkqi').innerHTML=`<div class="qwho"><span class="dot" style="background:${p.col}">${esc(p.mark)}</span>${esc(p.name)} <small>${esc(stake)}</small></div>${D.time&&p.human?'<div class="qtime"><i id="rkti"></i></div>':''}${body}<div class="qres" id="rkr"></div><button class="big" id="rkc" style="display:none">המשך</button>`;
+  K.q=q;if(q.tiles)rkTiles();$('#rkq').classList.add('on');const inp=$('#rkt');if(inp&&p.human&&matchMedia('(hover:hover)').matches)inp.focus();
+  if(K.tmr){clearInterval(K.tmr);K.tmr=null}
+  if(D.time&&p.human){const t0=Date.now(),bar=$('#rkti');K.tmr=setInterval(()=>{if(!K||K.q!==q||q.done){clearInterval(K&&K.tmr);return}const left=1-(Date.now()-t0)/(D.time*1000);bar.style.width=Math.max(0,left*100)+'%';bar.classList.toggle('low',left<.3);if(left<=0){clearInterval(K.tmr);K.tmr=null;rkAns(false,-1,'נגמר הזמן! ')}},100)}
+  if(!p.human)setTimeout(()=>{if(!K||K.q!==q||q.done)return;const right=Math.random()<D.bot;
+    if(q.opts){let i=q.opts.indexOf(it);if(!right){const w=q.opts.map((o,j)=>j).filter(j=>j!==i);i=w[Math.floor(Math.random()*w.length)]}rkAns(right,i)}
+    else if(ty==='type'){$('#rkt').value=right?STRIP(it.a):STRIP(K.deck[(K.di)%K.deck.length].a);rkAns(right,-1)}
+    else{const used=new Set();q.built=right?q.words.map(w=>{const t=q.tiles.find(x=>x.w===w&&!used.has(x.id));used.add(t.id);return t.id}):q.tiles.slice(0,q.words.length).map(t=>t.id);rkTiles();rkAns(right,-1)}},1500)}
+function rkTiles(){const q=K.q,t=q.it.t;$('#rka').innerHTML=q.built.map(id=>`<button class="tile" data-mb="${id}">${wordHTML(q.tiles.find(x=>x.id===id).w,t)}</button>`).join('');
+  $('#rkb').innerHTML=q.tiles.map(x=>`<button class="tile${q.built.includes(x.id)?' used':''}" data-mk="${x.id}">${wordHTML(x.w,t)}</button>`).join('');const k=$('#rkk');if(k)k.disabled=!q.built.length||q.done}
+function rkCheck(){const q=K.q;if(!q||q.done)return;const it=q.it;let ok;
+  if(q.ty==='type'){const v=TN($('#rkt').value),a=TN(it.a);if(!v)return;ok=v===a||(a.length>=5&&lev(v,a)<=1)}else ok=NORM(q.built.map(id=>q.tiles.find(x=>x.id===id).w).join(' '))===NORM(it.a);rkAns(ok,-1)}
+function rkAns(ok,i,pre){const q=K.q;if(!q||q.done)return;q.done=true;if(K.tmr){clearInterval(K.tmr);K.tmr=null}
+  if(q.opts)document.querySelectorAll('#rko [data-m]').forEach(b=>{const o=q.opts[+b.dataset.m];if(o===q.it)b.classList.add('good');else if(+b.dataset.m===i)b.classList.add('wrongp')});
+  const ip=$('#rkt');if(ip)ip.disabled=true;const k=$('#rkk');if(k)k.style.display='none';const p=q.p,it=q.it;if(ok)p.ok++;tone(ok?[660,880]:[220,170],ok?'triangle':'square');
+  const ans=TRACKS[it.t].syr?(it.L?esc(toSy(it.a))+' = '+esc(it.h):esc(toSy(it.a))+' ('+esc(it.a)+') = '+esc(it.h)):ar(it)+' = '+esc(it.h);
+  $('#rkr').className='qres '+(ok?'ok':'bad');$('#rkr').innerHTML=(pre||'')+(ok?(p.human?'נכון!':'גמלא צדק!'):(p.human?'לא נכון.':'גמלא טעה!'))+`<small>${ans}${!kids()&&it.n?' · '+esc(it.n):''}</small>`;
+  const c=$('#rkc');c.style.display='';const fin=()=>{if(q.fin||!K||K.phase==='over')return;q.fin=1;$('#rkq').classList.remove('on');K.q=null;q.cb(ok)};c.onclick=fin;if(!p.human)setTimeout(fin,1700)}
+$('#rkqi').addEventListener('click',e=>{if(!K||!K.q||!K.q.p.human||K.q.done)return;const q=K.q;const b=e.target.closest('[data-m]');if(b){rkAns(q.opts[+b.dataset.m]===q.it,+b.dataset.m);return}
+  if(e.target.closest('#rkk')){rkCheck();return}const k=e.target.closest('[data-mk]');if(k){const id=+k.dataset.mk;if(!q.built.includes(id)){q.built.push(id);rkTiles()}return}
+  const r=e.target.closest('[data-mb]');if(r){q.built=q.built.filter(x=>x!==+r.dataset.mb);rkTiles()}});
+$('#rkqi').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.id==='rkt'){e.preventDefault();rkCheck()}});
+let rkQuitArm=0;$('#rkQuit').addEventListener('click',()=>{if(!K||K.phase==='over'){rkClose();return}if(!rkQuitArm){rkQuitArm=1;toast('הקישו שוב על ✕ כדי לצאת מהמשחק');setTimeout(()=>rkQuitArm=0,2500);return}rkQuitArm=0;rkClose()});
+$('#rkDict').addEventListener('click',openDict);
+$('#rkHelp').addEventListener('click',()=>{$('#rkqi').innerHTML=`<div class="qh">איך משחקים</div><ul class="rules"><li><b>תגבור:</b> בתחילת כל תור מקבלים תלמידים – שליש ממספר האזורים (לפחות 3), ועוד בונוס על כל ארץ שלמה: ${RREG.map(r=>r.n+' +'+r.b).join(', ')}. מי שזכה באזור בתור הקודם מקבל עוד 2. אפשר גם לענות על "שאלה לתגבורת" ולקבל עוד 2.</li><li><b>קושיות:</b> בוחרים אזור שלכם עם 2 תלמידים ומעלה ואזור שכן של יריב. לפני הקושיא – שאלה בארמית; תשובה נכונה מוסיפה 1 לקובייה הגבוהה שלכם. המקשה מגלגל עד 3 קוביות, המתרץ עד 2; משווים מהגבוהה לנמוכה, ובתיקו – המתרץ גובר.</li><li>מי שמרוקן אזור זוכה בו ומעביר אליו תלמידים.</li><li><b>חיזוק:</b> בסוף התור אפשר להעביר תלמידים פעם אחת בין שני אזורים שכנים שלכם.</li><li>מנצח מי שזוכה בכל המפה, או מי שמחזיק בהכי הרבה אזורים בסוף הסיבובים.</li></ul><p class="note">גוררים כדי לסובב, צובטים או גוללים לזום, ומקישים על אזור.</p><button class="big" id="khOk">הבנתי</button>`;$('#rkq').classList.add('on');$('#khOk').onclick=()=>$('#rkq').classList.remove('on')});
+let m3QuitArm=0;$('#m3Quit').addEventListener('click',()=>{if(!M||M.phase==='over'){m3Close();return}if(!m3QuitArm){m3QuitArm=1;toast('הקישו שוב על ✕ כדי לצאת מהמשחק');setTimeout(()=>m3QuitArm=0,2500);return}m3QuitArm=0;m3Close()});
+$('#m3Dict').addEventListener('click',openDict);
+$('#m3Help').addEventListener('click',()=>{$('#m3qi').innerHTML=`<div class="qh">איך משחקים</div><ul class="rules"><li>מגלגלים שתי קוביות ומתקדמים. כל מעבר בבָּבָא – 200 זוז.</li><li>עיר, נהר או מלאכה בלי בעלים – אפשר לקנות, בתנאי שעונים נכון.</li><li>נוחתים אצל אחר – משלמים שכירות. תשובה נכונה לפני התשלום = חצי הנחה.</li><li>מי שמחזיק קבוצת צבע שלמה – השכירות כפולה, ואפשר לבנות בה עד 3 בתי מדרש (כל בנייה – בשאלה).</li><li>בעיא – שאלה על 100 זוז. מזלא – קלף עם מימרה מן התלמוד.</li><li>"לבית המדרש!" – יוצאים רק בתשובה נכונה, או ב־50 זוז אחרי שלושה ניסיונות.</li><li>נגמרו הזוזים – מוכרים בתי מדרש ונכסים בחצי מחיר; אין מה למכור – פשיטת רגל.</li><li>בסוף הסיבובים מנצח מי ששווי הזוזים והנכסים שלו הגבוה ביותר.</li></ul><p class="note">גוררים את הלוח כדי לסובב, צובטים או גוללים לזום, ומקישים על משבצת כדי לראות אותה.</p><button class="big" id="hOk">הבנתי</button>`;$('#m3q').classList.add('on');$('#hOk').onclick=()=>$('#m3q').classList.remove('on')});
+
 let bQuitArm=0;
 $('#bQuit').addEventListener('click',()=>{if(!G||G.over){closeBoard();return}if(!bQuitArm){bQuitArm=1;toast('הקישו שוב על ✕ כדי לצאת מהמשחק');setTimeout(()=>bQuitArm=0,2500);return}bQuitArm=0;closeBoard()});
 $('#dictBtn3').addEventListener('click',openDict);
